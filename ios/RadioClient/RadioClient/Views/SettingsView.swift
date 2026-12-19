@@ -70,7 +70,8 @@ struct SettingsView: View {
                 }
 
                 Section("Cache") {
-                    ForEach(audioPlayer.cachedChannelStats, id: \.name) { entry in
+                    // No server means no All Music — don't show it as an empty row.
+                    ForEach(audioPlayer.cachedChannelStats.filter { $0.channelId != nil || !audioPlayer.allMusicRow.isEmpty }, id: \.name) { entry in
                         VStack(alignment: .leading, spacing: 4) {
                             HStack {
                                 Text(entry.name)
@@ -134,7 +135,7 @@ struct SettingsView: View {
                             }
                         }
                     }
-                    .disabled(audioPlayer.isResettingQueue || !api.isConfigured)
+                    .disabled(audioPlayer.isResettingQueue)
                     .confirmationDialog(
                         "Reset the queue for every channel?",
                         isPresented: $confirmResetQueue,
@@ -151,6 +152,12 @@ struct SettingsView: View {
                             .font(.caption)
                             .foregroundColor(.red)
                     }
+                }
+
+                Section {
+                    NavigationLink("Demo Channel Credits") { DemoCreditsView() }
+                } footer: {
+                    Text("The \(DemoLibrary.channel.name) channel is built into the app, so there's always music to play, even with no server.")
                 }
             }
             .onAppear {

@@ -104,7 +104,10 @@ class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate {
                 completion()
             }
         }
-        items.append(allItem)
+        // "All Music" comes from the server; without one it has nothing to play.
+        if !player.allMusicRow.isEmpty {
+            items.append(allItem)
+        }
 
         for channel in channels {
             let isExhausted = exhausted.contains(channel.id)

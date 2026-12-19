@@ -10,6 +10,8 @@ targets:
     sources: [RadioClient]
     entitlements:
       path: RadioClient.entitlements
+      properties:
+        com.apple.developer.carplay-audio: true
     settings:
       base:
         SWIFT_VERSION: "5.0"

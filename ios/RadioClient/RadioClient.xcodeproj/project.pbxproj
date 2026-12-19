@@ -7,45 +7,165 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		126CDD4AAB46508100B94FF8 /* demo04.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 0AF2E08684761BDD85F7C903 /* demo04.jpg */; };
+		157A3CE571871E90902B9DE0 /* demo26.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 61172C8BC8D2A752E3318F3E /* demo26.m4a */; };
+		1BFF2DF4163117D2AF3E02C3 /* demo11.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 7BE425658AE8C5BCB79AFD21 /* demo11.jpg */; };
+		1CA4DF4074AA5469FE6BD2DB /* demo18.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 53C7CBCB3D4092F6B2313E8C /* demo18.m4a */; };
+		1CE2755DDC12DD2D82CB01AF /* demo08.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 5CFA9E8DD9331F0D17DBF9EF /* demo08.m4a */; };
+		1FE2D3E3E343EBE4A2213A9C /* demo13.m4a in Resources */ = {isa = PBXBuildFile; fileRef = E5CA0995AFEE1C625901A3A4 /* demo13.m4a */; };
+		20E7BFFA600F991A06EEA9AE /* demo02.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 3BF18BC2594C3C07540043B8 /* demo02.m4a */; };
+		219FDC47FA4F5771FFD06C59 /* demo19.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 226E882FCC78219FF0FC21E4 /* demo19.m4a */; };
+		22E4F739ADAB89E393E1A991 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C1BE8A7F6D8440D8A26753AE /* PrivacyInfo.xcprivacy */; };
 		2A88754979A093DBA10BD02B /* APIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00E2E4075C8B4B602DDAA82C /* APIService.swift */; };
+		2ACB4570EFECA1133560D3A2 /* demo25.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BFC57A278D840FA8BE513FF4 /* demo25.m4a */; };
+		2AFA5980105C09103A2BFC5F /* demo06.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 8157C45597F10C1B2188D155 /* demo06.jpg */; };
+		2E50CA940249EBB32981D2E6 /* demo12.m4a in Resources */ = {isa = PBXBuildFile; fileRef = C1F9A52B6CD0E5BC073A3B45 /* demo12.m4a */; };
+		317C828B3F29B0AF7E236556 /* demo23.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 1CDF9EA3F7D0A060FD0DE0F4 /* demo23.jpg */; };
+		35C033940D72C326902F16F6 /* demo20.m4a in Resources */ = {isa = PBXBuildFile; fileRef = CA737130FDD21637B629CCE0 /* demo20.m4a */; };
+		3613D727753BBA432564919A /* demo03.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 1A076FEB177C88349ABD17D4 /* demo03.m4a */; };
+		372B0598FC7F671FEFB05D86 /* demo02.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 9B223DA00BAA58038439EB6D /* demo02.jpg */; };
 		3824CC05C4906C17EE7A4E63 /* QRScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6583E122D8359A1E53E08748 /* QRScannerView.swift */; };
+		3DAD8D4BBC8FB1AB1F0EBC72 /* demo18.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 4B555621BE1A12B4C86755B1 /* demo18.jpg */; };
+		47273B3E8280F5B0FBC12ADA /* demo28.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 11D2BDA54F1B684F6B28D74F /* demo28.jpg */; };
+		4786EF3061B4C18E4841AA37 /* demo12.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 67A17A15CF93DC91632CB862 /* demo12.jpg */; };
 		4DA57E92DAE4AFAB284F031D /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 426C78E748A8B3A599B622A6 /* SettingsView.swift */; };
+		4E3B83EE039462EBE1B429A3 /* demo05.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 66FBB455A2D6BF473E87875B /* demo05.jpg */; };
+		50869BDB6F3BE092A5E90280 /* demo10.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7B98739C8AC4E5A3EFEA41E4 /* demo10.m4a */; };
+		53A1AC0A5AEB64C9DD3F7FFE /* demo15.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 0C0F4421CAC9D42B99F6153A /* demo15.jpg */; };
 		560A8E07F929E99F8220A1D1 /* ChannelCacheLimitWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDD4EEF560BF41AD69921F66 /* ChannelCacheLimitWidget.swift */; };
+		5645A444DC5DFF728888CA81 /* demo26.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 94825D0BFAB0127C8A34DE45 /* demo26.jpg */; };
+		56AF15F89195BC1772911209 /* demo04.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 24B2776B21517E8296F76220 /* demo04.m4a */; };
 		597D336D7095A35F6D5AC34A /* ErrorExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B6D1B437E41D6E4C3071BEA /* ErrorExtensions.swift */; };
+		5FD372D8E1377947293E9561 /* demo10.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 9E772FED3AB8FDF4370BF053 /* demo10.jpg */; };
+		664B9310A88662A0AF700C1C /* demo21.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 2A4D99D3DD59C6D8F0993C39 /* demo21.m4a */; };
+		6689E70CD172315E36050C70 /* demo09.jpg in Resources */ = {isa = PBXBuildFile; fileRef = F26C554968DB3F28F27CD9E2 /* demo09.jpg */; };
+		6BD5C109F7D8288705A63B59 /* demo06.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 99027DBF842AAB13856EDD9D /* demo06.m4a */; };
+		6C24D04AFFC3B194B4FE5460 /* demo01.jpg in Resources */ = {isa = PBXBuildFile; fileRef = B9752CB7E6257B94118D8225 /* demo01.jpg */; };
+		75CCECE739605BBEDA4B0FC8 /* demo11.m4a in Resources */ = {isa = PBXBuildFile; fileRef = C243D55A69D6B27CEC12C1BA /* demo11.m4a */; };
 		7B381D3390AFABF6702CC0F8 /* ChannelCacheSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22C0242627AAF1636B932C1C /* ChannelCacheSettings.swift */; };
+		80B78EC01EAE145AC796671A /* demo22.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 041D278E72EEEBEB83779DC9 /* demo22.jpg */; };
+		81EEB385D051A582400A65DC /* demo16.jpg in Resources */ = {isa = PBXBuildFile; fileRef = CACC16368897FF05FAA5F105 /* demo16.jpg */; };
+		8C72CFB6D71ED036F9813D3C /* demo27.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 16FB7B455CA9C98DDA43CD7A /* demo27.jpg */; };
+		9114D7A20273B2F16426BCB6 /* demo15.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 4AE2CA246C3EE72E173DC514 /* demo15.m4a */; };
 		91F51E72877215E03C8692B8 /* RadioClientApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CC86B0C1F54964C4026CEB2 /* RadioClientApp.swift */; };
+		91FCE205A8135B339B9A1E86 /* demo19.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 64D814A754FF924DD1773D03 /* demo19.jpg */; };
 		92349102C18EC5A1DEFC844A /* CacheManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 469098CCFCEE845A96A0E131 /* CacheManager.swift */; };
+		9653A083969FF995AF8F5A98 /* demo25.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 749E6BCDA68FEEFF5B89E93E /* demo25.jpg */; };
 		97A12612A709AF91E82E6421 /* CacheFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32F7441D4092A76D8686281C /* CacheFormat.swift */; };
+		97DBA10142349DB6C87461E9 /* demo05.m4a in Resources */ = {isa = PBXBuildFile; fileRef = AE4B1D00780335D0423323FA /* demo05.m4a */; };
+		9EC4545258C3658796F81786 /* demo24.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 833293F0F3A74BD5315DD168 /* demo24.m4a */; };
 		9FC28EA4FAF7906EB72B20D5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D6E5600B1C334D13C861760C /* Assets.xcassets */; };
+		A0C61F32EF0B26F7B662A773 /* demo20.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 33CD8E8F2397AD382C492392 /* demo20.jpg */; };
 		A41BF52570935C4D5C6F3C64 /* AppLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0D53D0E61830D9ADE744582 /* AppLogger.swift */; };
+		A44275840FB64FC058A9C0BA /* demo03.jpg in Resources */ = {isa = PBXBuildFile; fileRef = E0CB395ABF1F83A1CF55A925 /* demo03.jpg */; };
+		A648D169C005CE99359767A5 /* demo21.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 2D1B85B878FFA115E492C36D /* demo21.jpg */; };
+		ABC8435C34BFCB9A02762219 /* demo09.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 1627848B5DD11EA89127F9B7 /* demo09.m4a */; };
+		B2107A142C6A6C43B38A44BA /* demo08.jpg in Resources */ = {isa = PBXBuildFile; fileRef = C7133A522D4D8A9D50032980 /* demo08.jpg */; };
+		B23BA97440AB813A76832B8F /* DemoCreditsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC109F363108E2A59A4C1B10 /* DemoCreditsView.swift */; };
+		B85EA4AEDC1CFCAE8CC43302 /* demo17.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 71FD30C84E51A6F3229FD32D /* demo17.jpg */; };
+		BA4668542A36BA4DAC03B643 /* demo17.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 12AC9DE2B07942E8EF7B418A /* demo17.m4a */; };
+		BEDAEFA79BAFA86B11E1DDE5 /* demo27.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 8F0678D8838380C94B69E46E /* demo27.m4a */; };
+		C040280C0C6CEFC98AAA84C3 /* demo_tracks.json in Resources */ = {isa = PBXBuildFile; fileRef = E22C79819C2E016946F80A21 /* demo_tracks.json */; };
+		C0D7B0779E48BD4E0EE95AA3 /* demo07.jpg in Resources */ = {isa = PBXBuildFile; fileRef = FCC1417FE9BD659BFDE25510 /* demo07.jpg */; };
 		C89F1E994DF33F8456C6AAD0 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27E9968882875943AAE4F854 /* HistoryView.swift */; };
+		CD959F3A28FCF2FE99964A87 /* demo23.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 9736CAD39D4673BD594307FC /* demo23.m4a */; };
+		D3E974240E7BF43EED372524 /* demo07.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A22D5475B3E30E70285B3BA1 /* demo07.m4a */; };
 		DBEA955A23AEA029F1312735 /* AudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA49438693716D89CF1730B5 /* AudioPlayer.swift */; };
 		DC5705B88A0FD49F572A7FC9 /* CarPlaySceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A110F8149BA55740342D0E2 /* CarPlaySceneDelegate.swift */; };
+		E4EA11B3741ED57DBA385AE8 /* demo16.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B2B77F3D25887025EE9BA433 /* demo16.m4a */; };
+		E50D10461B56F62388AB194F /* demo14.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 3A732F0B543BE03F362CE1E3 /* demo14.jpg */; };
+		E64EB94EE1E16FC72FF546E2 /* DemoLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0BA77616FDC403A432488F2 /* DemoLibrary.swift */; };
+		E8E3A13965AA1F029C278EA6 /* demo28.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 5CE9C991F79FFB7A27C5559A /* demo28.m4a */; };
 		EB688FB54A02EC62C844CA16 /* NowPlayingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4D261975A38A191E21C4742 /* NowPlayingView.swift */; };
+		EDC18BDD6A0DF31E690CEB2A /* demo24.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 695DBDDFC97CAA3DA5236E56 /* demo24.jpg */; };
+		EE27A0C75334F5BFD1F45FB8 /* demo01.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 3979342FCCFB55894F5A9276 /* demo01.m4a */; };
+		F0313E2E5B5A2975A33C1290 /* demo22.m4a in Resources */ = {isa = PBXBuildFile; fileRef = E1CE69A3DB6832493E0A8E92 /* demo22.m4a */; };
+		F46AC6673026227E1BC39329 /* demo14.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 907D4972B77B5F4185DDB621 /* demo14.m4a */; };
 		F61E91C30EB0DF7C95BC7B8C /* SongItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90F1EEB734572E252ABDA3F5 /* SongItem.swift */; };
 		FC1397C43F8C8A04E8A4E18B /* ChannelsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46B0A93580DCFA441554FD3E /* ChannelsView.swift */; };
+		FE75E5C744E42C65141862E1 /* demo13.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 343BFAF9E52FAD8BC678EF57 /* demo13.jpg */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		00E2E4075C8B4B602DDAA82C /* APIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIService.swift; sourceTree = "<group>"; };
+		041D278E72EEEBEB83779DC9 /* demo22.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo22.jpg; sourceTree = "<group>"; };
+		0AF2E08684761BDD85F7C903 /* demo04.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo04.jpg; sourceTree = "<group>"; };
+		0C0F4421CAC9D42B99F6153A /* demo15.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo15.jpg; sourceTree = "<group>"; };
+		11D2BDA54F1B684F6B28D74F /* demo28.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo28.jpg; sourceTree = "<group>"; };
+		12AC9DE2B07942E8EF7B418A /* demo17.m4a */ = {isa = PBXFileReference; path = demo17.m4a; sourceTree = "<group>"; };
+		1627848B5DD11EA89127F9B7 /* demo09.m4a */ = {isa = PBXFileReference; path = demo09.m4a; sourceTree = "<group>"; };
+		16FB7B455CA9C98DDA43CD7A /* demo27.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo27.jpg; sourceTree = "<group>"; };
+		1A076FEB177C88349ABD17D4 /* demo03.m4a */ = {isa = PBXFileReference; path = demo03.m4a; sourceTree = "<group>"; };
 		1CC86B0C1F54964C4026CEB2 /* RadioClientApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadioClientApp.swift; sourceTree = "<group>"; };
+		1CDF9EA3F7D0A060FD0DE0F4 /* demo23.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo23.jpg; sourceTree = "<group>"; };
+		226E882FCC78219FF0FC21E4 /* demo19.m4a */ = {isa = PBXFileReference; path = demo19.m4a; sourceTree = "<group>"; };
 		22C0242627AAF1636B932C1C /* ChannelCacheSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelCacheSettings.swift; sourceTree = "<group>"; };
+		24B2776B21517E8296F76220 /* demo04.m4a */ = {isa = PBXFileReference; path = demo04.m4a; sourceTree = "<group>"; };
 		27E9968882875943AAE4F854 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		2A4D99D3DD59C6D8F0993C39 /* demo21.m4a */ = {isa = PBXFileReference; path = demo21.m4a; sourceTree = "<group>"; };
+		2D1B85B878FFA115E492C36D /* demo21.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo21.jpg; sourceTree = "<group>"; };
 		32F7441D4092A76D8686281C /* CacheFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CacheFormat.swift; sourceTree = "<group>"; };
+		33CD8E8F2397AD382C492392 /* demo20.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo20.jpg; sourceTree = "<group>"; };
+		343BFAF9E52FAD8BC678EF57 /* demo13.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo13.jpg; sourceTree = "<group>"; };
 		3794BDB5BBD0B61F07F811EC /* RadioClient.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RadioClient.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3979342FCCFB55894F5A9276 /* demo01.m4a */ = {isa = PBXFileReference; path = demo01.m4a; sourceTree = "<group>"; };
+		3A732F0B543BE03F362CE1E3 /* demo14.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo14.jpg; sourceTree = "<group>"; };
+		3BF18BC2594C3C07540043B8 /* demo02.m4a */ = {isa = PBXFileReference; path = demo02.m4a; sourceTree = "<group>"; };
 		41074D8D095FD70AC4411512 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		426C78E748A8B3A599B622A6 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		469098CCFCEE845A96A0E131 /* CacheManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CacheManager.swift; sourceTree = "<group>"; };
 		46B0A93580DCFA441554FD3E /* ChannelsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelsView.swift; sourceTree = "<group>"; };
+		4AE2CA246C3EE72E173DC514 /* demo15.m4a */ = {isa = PBXFileReference; path = demo15.m4a; sourceTree = "<group>"; };
+		4B555621BE1A12B4C86755B1 /* demo18.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo18.jpg; sourceTree = "<group>"; };
+		53C7CBCB3D4092F6B2313E8C /* demo18.m4a */ = {isa = PBXFileReference; path = demo18.m4a; sourceTree = "<group>"; };
 		5A110F8149BA55740342D0E2 /* CarPlaySceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarPlaySceneDelegate.swift; sourceTree = "<group>"; };
+		5CE9C991F79FFB7A27C5559A /* demo28.m4a */ = {isa = PBXFileReference; path = demo28.m4a; sourceTree = "<group>"; };
+		5CFA9E8DD9331F0D17DBF9EF /* demo08.m4a */ = {isa = PBXFileReference; path = demo08.m4a; sourceTree = "<group>"; };
+		61172C8BC8D2A752E3318F3E /* demo26.m4a */ = {isa = PBXFileReference; path = demo26.m4a; sourceTree = "<group>"; };
+		64D814A754FF924DD1773D03 /* demo19.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo19.jpg; sourceTree = "<group>"; };
 		6583E122D8359A1E53E08748 /* QRScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRScannerView.swift; sourceTree = "<group>"; };
+		66FBB455A2D6BF473E87875B /* demo05.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo05.jpg; sourceTree = "<group>"; };
+		67A17A15CF93DC91632CB862 /* demo12.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo12.jpg; sourceTree = "<group>"; };
+		695DBDDFC97CAA3DA5236E56 /* demo24.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo24.jpg; sourceTree = "<group>"; };
+		71FD30C84E51A6F3229FD32D /* demo17.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo17.jpg; sourceTree = "<group>"; };
+		749E6BCDA68FEEFF5B89E93E /* demo25.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo25.jpg; sourceTree = "<group>"; };
+		7B98739C8AC4E5A3EFEA41E4 /* demo10.m4a */ = {isa = PBXFileReference; path = demo10.m4a; sourceTree = "<group>"; };
+		7BE425658AE8C5BCB79AFD21 /* demo11.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo11.jpg; sourceTree = "<group>"; };
+		8157C45597F10C1B2188D155 /* demo06.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo06.jpg; sourceTree = "<group>"; };
+		833293F0F3A74BD5315DD168 /* demo24.m4a */ = {isa = PBXFileReference; path = demo24.m4a; sourceTree = "<group>"; };
 		8B6D1B437E41D6E4C3071BEA /* ErrorExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorExtensions.swift; sourceTree = "<group>"; };
+		8F0678D8838380C94B69E46E /* demo27.m4a */ = {isa = PBXFileReference; path = demo27.m4a; sourceTree = "<group>"; };
+		907D4972B77B5F4185DDB621 /* demo14.m4a */ = {isa = PBXFileReference; path = demo14.m4a; sourceTree = "<group>"; };
 		90F1EEB734572E252ABDA3F5 /* SongItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongItem.swift; sourceTree = "<group>"; };
+		94825D0BFAB0127C8A34DE45 /* demo26.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo26.jpg; sourceTree = "<group>"; };
+		9736CAD39D4673BD594307FC /* demo23.m4a */ = {isa = PBXFileReference; path = demo23.m4a; sourceTree = "<group>"; };
+		99027DBF842AAB13856EDD9D /* demo06.m4a */ = {isa = PBXFileReference; path = demo06.m4a; sourceTree = "<group>"; };
+		9B223DA00BAA58038439EB6D /* demo02.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo02.jpg; sourceTree = "<group>"; };
+		9E772FED3AB8FDF4370BF053 /* demo10.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo10.jpg; sourceTree = "<group>"; };
+		A0BA77616FDC403A432488F2 /* DemoLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoLibrary.swift; sourceTree = "<group>"; };
+		A22D5475B3E30E70285B3BA1 /* demo07.m4a */ = {isa = PBXFileReference; path = demo07.m4a; sourceTree = "<group>"; };
 		AA49438693716D89CF1730B5 /* AudioPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayer.swift; sourceTree = "<group>"; };
+		AE4B1D00780335D0423323FA /* demo05.m4a */ = {isa = PBXFileReference; path = demo05.m4a; sourceTree = "<group>"; };
+		B2B77F3D25887025EE9BA433 /* demo16.m4a */ = {isa = PBXFileReference; path = demo16.m4a; sourceTree = "<group>"; };
 		B4D261975A38A191E21C4742 /* NowPlayingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingView.swift; sourceTree = "<group>"; };
+		B9752CB7E6257B94118D8225 /* demo01.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo01.jpg; sourceTree = "<group>"; };
+		BC109F363108E2A59A4C1B10 /* DemoCreditsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoCreditsView.swift; sourceTree = "<group>"; };
 		BDD4EEF560BF41AD69921F66 /* ChannelCacheLimitWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelCacheLimitWidget.swift; sourceTree = "<group>"; };
+		BFC57A278D840FA8BE513FF4 /* demo25.m4a */ = {isa = PBXFileReference; path = demo25.m4a; sourceTree = "<group>"; };
+		C1BE8A7F6D8440D8A26753AE /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		C1F9A52B6CD0E5BC073A3B45 /* demo12.m4a */ = {isa = PBXFileReference; path = demo12.m4a; sourceTree = "<group>"; };
+		C243D55A69D6B27CEC12C1BA /* demo11.m4a */ = {isa = PBXFileReference; path = demo11.m4a; sourceTree = "<group>"; };
+		C7133A522D4D8A9D50032980 /* demo08.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo08.jpg; sourceTree = "<group>"; };
+		CA737130FDD21637B629CCE0 /* demo20.m4a */ = {isa = PBXFileReference; path = demo20.m4a; sourceTree = "<group>"; };
+		CACC16368897FF05FAA5F105 /* demo16.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo16.jpg; sourceTree = "<group>"; };
 		D6E5600B1C334D13C861760C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E0CB395ABF1F83A1CF55A925 /* demo03.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo03.jpg; sourceTree = "<group>"; };
+		E1CE69A3DB6832493E0A8E92 /* demo22.m4a */ = {isa = PBXFileReference; path = demo22.m4a; sourceTree = "<group>"; };
+		E22C79819C2E016946F80A21 /* demo_tracks.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = demo_tracks.json; sourceTree = "<group>"; };
+		E5CA0995AFEE1C625901A3A4 /* demo13.m4a */ = {isa = PBXFileReference; path = demo13.m4a; sourceTree = "<group>"; };
 		F0D53D0E61830D9ADE744582 /* AppLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLogger.swift; sourceTree = "<group>"; };
+		F26C554968DB3F28F27CD9E2 /* demo09.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo09.jpg; sourceTree = "<group>"; };
+		FCC1417FE9BD659BFDE25510 /* demo07.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo07.jpg; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -54,6 +174,7 @@
 			children = (
 				BDD4EEF560BF41AD69921F66 /* ChannelCacheLimitWidget.swift */,
 				46B0A93580DCFA441554FD3E /* ChannelsView.swift */,
+				BC109F363108E2A59A4C1B10 /* DemoCreditsView.swift */,
 				27E9968882875943AAE4F854 /* HistoryView.swift */,
 				B4D261975A38A191E21C4742 /* NowPlayingView.swift */,
 				6583E122D8359A1E53E08748 /* QRScannerView.swift */,
@@ -86,6 +207,70 @@
 			);
 			sourceTree = "<group>";
 		};
+		B2A16B3E4FF2DD3316CC3E2E /* DemoMusic */ = {
+			isa = PBXGroup;
+			children = (
+				E22C79819C2E016946F80A21 /* demo_tracks.json */,
+				B9752CB7E6257B94118D8225 /* demo01.jpg */,
+				3979342FCCFB55894F5A9276 /* demo01.m4a */,
+				9B223DA00BAA58038439EB6D /* demo02.jpg */,
+				3BF18BC2594C3C07540043B8 /* demo02.m4a */,
+				E0CB395ABF1F83A1CF55A925 /* demo03.jpg */,
+				1A076FEB177C88349ABD17D4 /* demo03.m4a */,
+				0AF2E08684761BDD85F7C903 /* demo04.jpg */,
+				24B2776B21517E8296F76220 /* demo04.m4a */,
+				66FBB455A2D6BF473E87875B /* demo05.jpg */,
+				AE4B1D00780335D0423323FA /* demo05.m4a */,
+				8157C45597F10C1B2188D155 /* demo06.jpg */,
+				99027DBF842AAB13856EDD9D /* demo06.m4a */,
+				FCC1417FE9BD659BFDE25510 /* demo07.jpg */,
+				A22D5475B3E30E70285B3BA1 /* demo07.m4a */,
+				C7133A522D4D8A9D50032980 /* demo08.jpg */,
+				5CFA9E8DD9331F0D17DBF9EF /* demo08.m4a */,
+				F26C554968DB3F28F27CD9E2 /* demo09.jpg */,
+				1627848B5DD11EA89127F9B7 /* demo09.m4a */,
+				9E772FED3AB8FDF4370BF053 /* demo10.jpg */,
+				7B98739C8AC4E5A3EFEA41E4 /* demo10.m4a */,
+				7BE425658AE8C5BCB79AFD21 /* demo11.jpg */,
+				C243D55A69D6B27CEC12C1BA /* demo11.m4a */,
+				67A17A15CF93DC91632CB862 /* demo12.jpg */,
+				C1F9A52B6CD0E5BC073A3B45 /* demo12.m4a */,
+				343BFAF9E52FAD8BC678EF57 /* demo13.jpg */,
+				E5CA0995AFEE1C625901A3A4 /* demo13.m4a */,
+				3A732F0B543BE03F362CE1E3 /* demo14.jpg */,
+				907D4972B77B5F4185DDB621 /* demo14.m4a */,
+				0C0F4421CAC9D42B99F6153A /* demo15.jpg */,
+				4AE2CA246C3EE72E173DC514 /* demo15.m4a */,
+				CACC16368897FF05FAA5F105 /* demo16.jpg */,
+				B2B77F3D25887025EE9BA433 /* demo16.m4a */,
+				71FD30C84E51A6F3229FD32D /* demo17.jpg */,
+				12AC9DE2B07942E8EF7B418A /* demo17.m4a */,
+				4B555621BE1A12B4C86755B1 /* demo18.jpg */,
+				53C7CBCB3D4092F6B2313E8C /* demo18.m4a */,
+				64D814A754FF924DD1773D03 /* demo19.jpg */,
+				226E882FCC78219FF0FC21E4 /* demo19.m4a */,
+				33CD8E8F2397AD382C492392 /* demo20.jpg */,
+				CA737130FDD21637B629CCE0 /* demo20.m4a */,
+				2D1B85B878FFA115E492C36D /* demo21.jpg */,
+				2A4D99D3DD59C6D8F0993C39 /* demo21.m4a */,
+				041D278E72EEEBEB83779DC9 /* demo22.jpg */,
+				E1CE69A3DB6832493E0A8E92 /* demo22.m4a */,
+				1CDF9EA3F7D0A060FD0DE0F4 /* demo23.jpg */,
+				9736CAD39D4673BD594307FC /* demo23.m4a */,
+				695DBDDFC97CAA3DA5236E56 /* demo24.jpg */,
+				833293F0F3A74BD5315DD168 /* demo24.m4a */,
+				749E6BCDA68FEEFF5B89E93E /* demo25.jpg */,
+				BFC57A278D840FA8BE513FF4 /* demo25.m4a */,
+				94825D0BFAB0127C8A34DE45 /* demo26.jpg */,
+				61172C8BC8D2A752E3318F3E /* demo26.m4a */,
+				16FB7B455CA9C98DDA43CD7A /* demo27.jpg */,
+				8F0678D8838380C94B69E46E /* demo27.m4a */,
+				11D2BDA54F1B684F6B28D74F /* demo28.jpg */,
+				5CE9C991F79FFB7A27C5559A /* demo28.m4a */,
+			);
+			path = DemoMusic;
+			sourceTree = "<group>";
+		};
 		B73A2C92CB7BC370201A8885 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -99,8 +284,10 @@
 			children = (
 				D6E5600B1C334D13C861760C /* Assets.xcassets */,
 				41074D8D095FD70AC4411512 /* Info.plist */,
+				C1BE8A7F6D8440D8A26753AE /* PrivacyInfo.xcprivacy */,
 				1CC86B0C1F54964C4026CEB2 /* RadioClientApp.swift */,
 				3CD60E776DD2B646512F871A /* CarPlay */,
+				B2A16B3E4FF2DD3316CC3E2E /* DemoMusic */,
 				42E0D606C5EA690FA3567B04 /* Models */,
 				EE3C6F43F5D8B1BFFC68BAFF /* Services */,
 				0B7A90D8BC7FE8F9019856EE /* Views */,
@@ -117,6 +304,7 @@
 				32F7441D4092A76D8686281C /* CacheFormat.swift */,
 				469098CCFCEE845A96A0E131 /* CacheManager.swift */,
 				22C0242627AAF1636B932C1C /* ChannelCacheSettings.swift */,
+				A0BA77616FDC403A432488F2 /* DemoLibrary.swift */,
 				8B6D1B437E41D6E4C3071BEA /* ErrorExtensions.swift */,
 			);
 			path = Services;
@@ -183,6 +371,64 @@
 			buildActionMask = 2147483647;
 			files = (
 				9FC28EA4FAF7906EB72B20D5 /* Assets.xcassets in Resources */,
+				22E4F739ADAB89E393E1A991 /* PrivacyInfo.xcprivacy in Resources */,
+				6C24D04AFFC3B194B4FE5460 /* demo01.jpg in Resources */,
+				EE27A0C75334F5BFD1F45FB8 /* demo01.m4a in Resources */,
+				372B0598FC7F671FEFB05D86 /* demo02.jpg in Resources */,
+				20E7BFFA600F991A06EEA9AE /* demo02.m4a in Resources */,
+				A44275840FB64FC058A9C0BA /* demo03.jpg in Resources */,
+				3613D727753BBA432564919A /* demo03.m4a in Resources */,
+				126CDD4AAB46508100B94FF8 /* demo04.jpg in Resources */,
+				56AF15F89195BC1772911209 /* demo04.m4a in Resources */,
+				4E3B83EE039462EBE1B429A3 /* demo05.jpg in Resources */,
+				97DBA10142349DB6C87461E9 /* demo05.m4a in Resources */,
+				2AFA5980105C09103A2BFC5F /* demo06.jpg in Resources */,
+				6BD5C109F7D8288705A63B59 /* demo06.m4a in Resources */,
+				C0D7B0779E48BD4E0EE95AA3 /* demo07.jpg in Resources */,
+				D3E974240E7BF43EED372524 /* demo07.m4a in Resources */,
+				B2107A142C6A6C43B38A44BA /* demo08.jpg in Resources */,
+				1CE2755DDC12DD2D82CB01AF /* demo08.m4a in Resources */,
+				6689E70CD172315E36050C70 /* demo09.jpg in Resources */,
+				ABC8435C34BFCB9A02762219 /* demo09.m4a in Resources */,
+				5FD372D8E1377947293E9561 /* demo10.jpg in Resources */,
+				50869BDB6F3BE092A5E90280 /* demo10.m4a in Resources */,
+				1BFF2DF4163117D2AF3E02C3 /* demo11.jpg in Resources */,
+				75CCECE739605BBEDA4B0FC8 /* demo11.m4a in Resources */,
+				4786EF3061B4C18E4841AA37 /* demo12.jpg in Resources */,
+				2E50CA940249EBB32981D2E6 /* demo12.m4a in Resources */,
+				FE75E5C744E42C65141862E1 /* demo13.jpg in Resources */,
+				1FE2D3E3E343EBE4A2213A9C /* demo13.m4a in Resources */,
+				E50D10461B56F62388AB194F /* demo14.jpg in Resources */,
+				F46AC6673026227E1BC39329 /* demo14.m4a in Resources */,
+				53A1AC0A5AEB64C9DD3F7FFE /* demo15.jpg in Resources */,
+				9114D7A20273B2F16426BCB6 /* demo15.m4a in Resources */,
+				81EEB385D051A582400A65DC /* demo16.jpg in Resources */,
+				E4EA11B3741ED57DBA385AE8 /* demo16.m4a in Resources */,
+				B85EA4AEDC1CFCAE8CC43302 /* demo17.jpg in Resources */,
+				BA4668542A36BA4DAC03B643 /* demo17.m4a in Resources */,
+				3DAD8D4BBC8FB1AB1F0EBC72 /* demo18.jpg in Resources */,
+				1CA4DF4074AA5469FE6BD2DB /* demo18.m4a in Resources */,
+				91FCE205A8135B339B9A1E86 /* demo19.jpg in Resources */,
+				219FDC47FA4F5771FFD06C59 /* demo19.m4a in Resources */,
+				A0C61F32EF0B26F7B662A773 /* demo20.jpg in Resources */,
+				35C033940D72C326902F16F6 /* demo20.m4a in Resources */,
+				A648D169C005CE99359767A5 /* demo21.jpg in Resources */,
+				664B9310A88662A0AF700C1C /* demo21.m4a in Resources */,
+				80B78EC01EAE145AC796671A /* demo22.jpg in Resources */,
+				F0313E2E5B5A2975A33C1290 /* demo22.m4a in Resources */,
+				317C828B3F29B0AF7E236556 /* demo23.jpg in Resources */,
+				CD959F3A28FCF2FE99964A87 /* demo23.m4a in Resources */,
+				EDC18BDD6A0DF31E690CEB2A /* demo24.jpg in Resources */,
+				9EC4545258C3658796F81786 /* demo24.m4a in Resources */,
+				9653A083969FF995AF8F5A98 /* demo25.jpg in Resources */,
+				2ACB4570EFECA1133560D3A2 /* demo25.m4a in Resources */,
+				5645A444DC5DFF728888CA81 /* demo26.jpg in Resources */,
+				157A3CE571871E90902B9DE0 /* demo26.m4a in Resources */,
+				8C72CFB6D71ED036F9813D3C /* demo27.jpg in Resources */,
+				BEDAEFA79BAFA86B11E1DDE5 /* demo27.m4a in Resources */,
+				47273B3E8280F5B0FBC12ADA /* demo28.jpg in Resources */,
+				E8E3A13965AA1F029C278EA6 /* demo28.m4a in Resources */,
+				C040280C0C6CEFC98AAA84C3 /* demo_tracks.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -202,6 +448,8 @@
 				560A8E07F929E99F8220A1D1 /* ChannelCacheLimitWidget.swift in Sources */,
 				7B381D3390AFABF6702CC0F8 /* ChannelCacheSettings.swift in Sources */,
 				FC1397C43F8C8A04E8A4E18B /* ChannelsView.swift in Sources */,
+				B23BA97440AB813A76832B8F /* DemoCreditsView.swift in Sources */,
+				E64EB94EE1E16FC72FF546E2 /* DemoLibrary.swift in Sources */,
 				597D336D7095A35F6D5AC34A /* ErrorExtensions.swift in Sources */,
 				C89F1E994DF33F8456C6AAD0 /* HistoryView.swift in Sources */,
 				EB688FB54A02EC62C844CA16 /* NowPlayingView.swift in Sources */,

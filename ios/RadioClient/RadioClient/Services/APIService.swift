@@ -252,8 +252,15 @@ class APIService: ObservableObject {
     }
 
     func sync(played: [PlayedSong], bufferCacheMB: Int = 100, nowPlaying: (id: Int, startedAt: Date)? = nil, channelId: Int? = nil, targetDurationSeconds: Double? = nil, reason: String, silent: Bool = false) async throws -> [SongItem] {
-        try await withFailover(idempotent: false) { base in
-            try await self.sync(base: base, played: played, bufferCacheMB: bufferCacheMB, nowPlaying: nowPlaying, channelId: channelId, targetDurationSeconds: targetDurationSeconds, reason: reason, silent: silent)
+        // The demo channel's songs are bundled with the app — no server involved.
+        if channelId == DemoLibrary.channelId {
+            return try await DemoLibrary.shared.sync(played: played, channelId: channelId, bufferCacheMB: bufferCacheMB, targetDurationSeconds: targetDurationSeconds)
+        }
+        // Demo-channel plays are reported to the demo library; the server never saw those songs.
+        await DemoLibrary.shared.recordPlayed(played)
+        let serverPlayed = played.filter { !DemoLibrary.isDemoItem($0.song.id) }
+        return try await withFailover(idempotent: false) { base in
+            try await self.sync(base: base, played: serverPlayed, bufferCacheMB: bufferCacheMB, nowPlaying: nowPlaying, channelId: channelId, targetDurationSeconds: targetDurationSeconds, reason: reason, silent: silent)
         }
     }
 
@@ -315,8 +322,15 @@ class APIService: ObservableObject {
     /// `keepId`, the song currently playing) and generate fresh ones. `played` is
     /// reported first so those songs land in history rather than being deleted.
     func resetQueue(channelIds: [Int?], played: [PlayedSong], keepId: Int?) async throws {
+        if channelIds.contains(DemoLibrary.channelId) {
+            await DemoLibrary.shared.resetQueue(played: played, keepId: keepId)
+        }
+        let serverChannelIds = channelIds.filter { $0 != DemoLibrary.channelId }
+        // Without a server there is nothing else to reset (the demo channel is all there is).
+        guard isConfigured, !serverChannelIds.isEmpty else { return }
+        let serverPlayed = played.filter { !DemoLibrary.isDemoItem($0.song.id) }
         try await withFailover(idempotent: false) { base in
-            try await self.resetQueue(base: base, channelIds: channelIds, played: played, keepId: keepId)
+            try await self.resetQueue(base: base, channelIds: serverChannelIds, played: serverPlayed, keepId: keepId)
         }
     }
 
@@ -362,6 +376,9 @@ class APIService: ObservableObject {
     }
 
     func downloadSong(playlistItemId: Int, fileExtension: String = "mp3", lowBitrate: Bool = false, silent: Bool = false) async throws -> URL {
+        if DemoLibrary.isDemoItem(playlistItemId) {
+            return try await DemoLibrary.shared.downloadSong(playlistItemId: playlistItemId)
+        }
         let cache = CacheManager.shared
         let ext = lowBitrate ? "mp3" : fileExtension
         if cache.hasCached(playlistItemId: playlistItemId, ext: ext) {
@@ -437,6 +454,10 @@ class APIService: ObservableObject {
     /// per album, multiplied by a queue of songs, used to stall prefill for the better
     /// part of an hour whenever the server was unreachable but the network was "up".
     func fetchCoverArt(albumId: Int) async throws -> (Data, Int) {
+        if DemoLibrary.isDemoAlbum(albumId) {
+            guard let data = DemoLibrary.coverArt(albumId: albumId) else { return (Data(), 404) }
+            return (data, 200)
+        }
         guard let url = coverArtURL(albumId: albumId) else { throw APIError.invalidURL }
         var request = authorizedRequest(url: url)
         request.timeoutInterval = 8

@@ -6,8 +6,10 @@ struct ChannelsView: View {
     var body: some View {
         NavigationView {
             List {
-                Section {
-                    channelRow(channel: nil)
+                if !audioPlayer.allMusicRow.isEmpty {
+                    Section {
+                        channelRow(channel: nil)
+                    }
                 }
                 if !audioPlayer.availableChannels.isEmpty {
                     Section("Channels") {

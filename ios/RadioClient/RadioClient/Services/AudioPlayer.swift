@@ -99,6 +99,13 @@ class AudioPlayer: ObservableObject {
     /// still return them, so they're filtered out rather than re-queued. Item ids only
     /// ever grow, so everything generated after the reset is above this.
     private var discardedItemIdCeiling = 0
+    /// The same, for the built-in demo channel, whose ids are in a range of their own
+    /// (far above any server's) — one shared ceiling would discard every server song.
+    private var discardedDemoItemIdCeiling = 0
+
+    private func isDiscarded(_ id: Int) -> Bool {
+        DemoLibrary.isDemoItem(id) ? id <= discardedDemoItemIdCeiling : id <= discardedItemIdCeiling
+    }
 
     // Network monitoring
     private let networkMonitor = NWPathMonitor()
@@ -199,7 +206,9 @@ class AudioPlayer: ObservableObject {
 
     /// Whether downloads may run now; logs once each time they become paused.
     @MainActor
-    private func checkDownloadsAllowed(_ api: APIService) -> Bool {
+    private func checkDownloadsAllowed(_ api: APIService, channelId: Int?) -> Bool {
+        // Demo songs are copied from the app bundle, so they're always allowed.
+        if channelId == DemoLibrary.channelId { return true }
         if api.canDownloadSongs {
             loggedDownloadsPaused = false
             return true
@@ -328,9 +337,14 @@ class AudioPlayer: ObservableObject {
     func fetchChannels() {
         guard let api = apiService else { return }
         guard api.isConfigured else {
-            // Nothing to fetch against; the persisted list (if any) stays on screen.
-            if availableChannels.isEmpty {
-                channelsError = "Server isn't set up yet — add it in Settings"
+            // No server: the built-in demo channel is the only one, and it's where
+            // playback starts so the app makes music straight away.
+            channelsError = nil
+            if !availableChannels.contains(DemoLibrary.channel) {
+                applyFetchedChannels(availableChannels)
+            }
+            if selectedChannel == nil {
+                selectChannel(DemoLibrary.channel, userInitiated: false)
             }
             return
         }
@@ -357,7 +371,8 @@ class AudioPlayer: ObservableObject {
     /// fresh record (a renamed channel would otherwise stop comparing equal and lose
     /// its checkmark in the list).
     private func applyFetchedChannels(_ channels: [Channel]) {
-        availableChannels = channels
+        // The built-in demo channel is always listed, after the server's channels.
+        availableChannels = channels.filter { $0.id != DemoLibrary.channelId } + [DemoLibrary.channel]
         persistChannels()
         if let current = selectedChannel,
            let fresh = channels.first(where: { $0.id == current.id }),
@@ -385,9 +400,21 @@ class AudioPlayer: ObservableObject {
     /// (they'd start downloading on selection) — offline, tuning into one would just
     /// mean silence.
     private func channelCycle() -> [Channel?] {
-        let all: [Channel?] = ([nil] + availableChannels).filter { !exhaustedChannelIds.contains($0?.id) }
+        let all: [Channel?] = (allMusicRow + availableChannels).filter { !exhaustedChannelIds.contains($0?.id) }
         let withMusic = all.filter { $0 == selectedChannel || hasPlayableSongs(channelId: $0?.id) }
         return (withMusic.count > 1 || !wasNetworkConnected) ? withMusic : all
+    }
+
+    /// "All Music" (`nil`) comes from the server — without one it has nothing to play.
+    var allMusicRow: [Channel?] {
+        (apiService?.isConfigured ?? false) ? [nil] : []
+    }
+
+    /// Every channel a sync or prefill can be run for right now.
+    @MainActor
+    private func syncableChannelIds() -> [Int?] {
+        let ids: [Int?] = allMusicRow.map { $0?.id } + availableChannels.map { Optional($0.id) }
+        return (apiService?.isConfigured ?? false) ? ids : ids.filter { $0 == DemoLibrary.channelId }
     }
 
     func selectNextChannel() {
@@ -567,7 +594,10 @@ class AudioPlayer: ObservableObject {
     // succeeding first, don't — see resumeFromDiskCacheIfNeeded() for how launch already
     // avoids this trap.
     private func performSync(reason: String, silent: Bool = false) async -> SyncOutcome {
-        let (api, configured) = await MainActor.run { (self.apiService, self.apiService?.isConfigured ?? false) }
+        let (api, configured) = await MainActor.run {
+            // The built-in demo channel needs no server.
+            (self.apiService, (self.apiService?.isConfigured ?? false) || self.selectedChannel?.id == DemoLibrary.channelId)
+        }
         guard let api, configured else {
             // Logged once, not on every retry: without a server there is nothing to
             // retry against. configurationChanged() re-triggers when settings change.
@@ -588,7 +618,13 @@ class AudioPlayer: ObservableObject {
         do {
             // Every read of player state happens on the main actor — this function
             // runs on a background executor.
-            let played = await MainActor.run { self.pendingPlayed }
+            // On the demo channel only demo plays are reported (to the demo library);
+            // the server's wait for a server-channel sync. Only what's sent is removed
+            // from pendingPlayed below.
+            let played = await MainActor.run { () -> [PlayedSong] in
+                guard self.selectedChannel?.id == DemoLibrary.channelId else { return self.pendingPlayed }
+                return self.pendingPlayed.filter { DemoLibrary.isDemoItem($0.song.id) }
+            }
 
             // Build now_playing info for the current song
             var nowPlaying: (id: Int, startedAt: Date)?
@@ -598,7 +634,8 @@ class AudioPlayer: ObservableObject {
             }
 
             let channelId = await MainActor.run { self.selectedChannel?.id }
-            let onCellular = await MainActor.run { self.isCellular }
+            // Demo songs are copied from the app itself — no data used, so no cellular limits.
+            let onCellular = await MainActor.run { self.isCellular && channelId != DemoLibrary.channelId }
             let limit = ChannelCacheSettings.shared.limit(for: channelId)
             let syncBuffer = limit.requestBufferMB
             let targetDuration: Double? = limit.mode == .duration ? limit.durationSeconds : nil
@@ -617,8 +654,8 @@ class AudioPlayer: ObservableObject {
                 if let current = self.currentSong { ids.insert(current.id) }
                 return ids
             }
-            let ceiling = await MainActor.run { self.discardedItemIdCeiling }
-            let toAdd = newItems.filter { !existingIds.contains($0.id) && $0.id > ceiling }
+            let discarded = await MainActor.run { Set(newItems.map(\.id).filter(self.isDiscarded)) }
+            let toAdd = newItems.filter { !existingIds.contains($0.id) && !discarded.contains($0.id) }
 
             let gainsFilled = await MainActor.run { () -> Bool in
                 guard let updated = SongItem.fillingInGains(self.queue, from: newItems) else { return false }
@@ -647,7 +684,7 @@ class AudioPlayer: ObservableObject {
             // loop can't race another concurrent one (e.g. background prefill or Fill All
             // Caches) past the configured cache limit. Results are collected and logged as
             // one summary line rather than one line per song.
-            let canDownload = await MainActor.run { self.checkDownloadsAllowed(api) }
+            let canDownload = await MainActor.run { self.checkDownloadsAllowed(api, channelId: channelId) }
             let acquiredLock = canDownload ? await MainActor.run { self.beginDownloading(channelId: channelId) } : false
             if acquiredLock { heldLock = .some(channelId) }
             if !canDownload {
@@ -699,7 +736,7 @@ class AudioPlayer: ObservableObject {
                     for item in allItems {
                         if Task.isCancelled { break }
                         // A queue reset landed mid-loop; everything left here was discarded.
-                        if item.id <= (await MainActor.run { self.discardedItemIdCeiling }) { break }
+                        if await MainActor.run(body: { self.isDiscarded(item.id) }) { break }
                         if !CacheManager.shared.isCached(item) {
                             if Self.hasReachedLimit(limit, items: channelItems) { break }
                             do {
@@ -820,11 +857,9 @@ class AudioPlayer: ObservableObject {
     }
 
     private func syncBackgroundChannels() async {
-        let (api, configured) = await MainActor.run { (self.apiService, self.apiService?.isConfigured ?? false) }
-        guard let api, configured else { return }
+        guard let api = await MainActor.run(body: { self.apiService }) else { return }
         let activeId = await MainActor.run { selectedChannel?.id }
-        var channelIds: [Int?] = [nil]
-        channelIds += await MainActor.run { availableChannels.map { Optional($0.id) } }
+        let channelIds = await MainActor.run { self.syncableChannelIds() }
         var results: [PrefillResult] = []
         var consecutiveSyncFailures = 0
         for channelId in channelIds where channelId != activeId {
@@ -847,7 +882,7 @@ class AudioPlayer: ObservableObject {
         let existing = await MainActor.run { backgroundQueues[channelId] ?? [] }
         let existingIds = Set(existing.map { $0.id })
 
-        let onCellular = await MainActor.run { isCellular }
+        let onCellular = await MainActor.run { isCellular && channelId != DemoLibrary.channelId }
         let limit = ChannelCacheSettings.shared.limit(for: channelId)
         let effectiveBuffer = limit.requestBufferMB
         let targetDuration: Double? = limit.mode == .duration ? limit.durationSeconds : nil
@@ -868,8 +903,8 @@ class AudioPlayer: ObservableObject {
             return PrefillResult(channelName: name, newItemsSynced: 0, downloaded: 0, failed: 0, note: "sync failed: \(error.localizedDescription)")
         }
 
-        let ceiling = await MainActor.run { self.discardedItemIdCeiling }
-        let toAdd = newItems.filter { !existingIds.contains($0.id) && $0.id > ceiling }
+        let discarded = await MainActor.run { Set(newItems.map(\.id).filter(self.isDiscarded)) }
+        let toAdd = newItems.filter { !existingIds.contains($0.id) && !discarded.contains($0.id) }
         let gainsFilled = await MainActor.run { () -> Bool in
             guard let q = self.backgroundQueues[channelId],
                   let updated = SongItem.fillingInGains(q, from: newItems) else { return false }
@@ -893,7 +928,7 @@ class AudioPlayer: ObservableObject {
             recalculateCacheStats()
         }
 
-        guard await MainActor.run(body: { self.checkDownloadsAllowed(api) }) else {
+        guard await MainActor.run(body: { self.checkDownloadsAllowed(api, channelId: channelId) }) else {
             return PrefillResult(channelName: name, newItemsSynced: toAdd.count, downloaded: 0, failed: 0, note: "not on local network — downloads off (enable in Settings)")
         }
 
@@ -922,7 +957,7 @@ class AudioPlayer: ObservableObject {
         for item in all {
             if Task.isCancelled { break }
             // A queue reset landed mid-loop; everything left here was discarded.
-            if item.id <= (await MainActor.run { self.discardedItemIdCeiling }) { break }
+            if await MainActor.run(body: { self.isDiscarded(item.id) }) { break }
             if !CacheManager.shared.isCached(item) {
                 if Self.hasReachedLimit(limit, items: channelItems) { break }
                 do {
@@ -977,20 +1012,22 @@ class AudioPlayer: ObservableObject {
             let (api, configured) = await MainActor.run {
                 (self.apiService, self.apiService?.isConfigured ?? false)
             }
-            guard let api, configured else {
-                AppLogger.shared.log(.playbackError, "Can't fill caches — server isn't set up (add it in Settings)")
+            guard let api else {
                 await MainActor.run { self.isFillingCache = false }
                 return
             }
 
             // Fetch channels fresh so we fill every channel even on first run
-            if let fetched = try? await api.fetchChannels() {
-                await MainActor.run { self.applyFetchedChannels(fetched) }
+            if configured {
+                do {
+                    let fetched = try await api.fetchChannels()
+                    await MainActor.run { self.applyFetchedChannels(fetched) }
+                } catch {
+                    AppLogger.shared.log(.apiFailure, "Couldn't refresh channels before filling caches — \(error.localizedDescription); using the saved list")
+                }
             }
 
-            let channels = await MainActor.run { self.availableChannels }
-            var channelIds: [Int?] = [nil]
-            channelIds += channels.map { Optional($0.id) }
+            let channelIds = await MainActor.run { self.syncableChannelIds() }
             var results: [PrefillResult] = []
             for channelId in channelIds {
                 results.append(await prefillBackgroundQueue(channelId: channelId, api: api, ignoreCellular: true, reason: "fill all caches"))
@@ -1029,11 +1066,7 @@ class AudioPlayer: ObservableObject {
     /// downloaded song stays put and playable. The song currently playing is kept so
     /// the music doesn't cut out mid-track.
     func resetQueue() {
-        guard !isResettingQueue else { return }
-        guard let api = apiService, api.isConfigured else {
-            resetQueueError = "Server isn't set up yet — add it in Settings"
-            return
-        }
+        guard !isResettingQueue, let api = apiService else { return }
         isResettingQueue = true
         resetQueueError = nil
 
@@ -1041,7 +1074,7 @@ class AudioPlayer: ObservableObject {
         syncRetryTask?.cancel()
         syncRetryTask = nil
 
-        var channelIds: [Int?] = [nil] + availableChannels.map { Optional($0.id) }
+        var channelIds: [Int?] = (api.isConfigured ? [nil] : []) + availableChannels.map { Optional($0.id) }
         for key in backgroundQueues.keys where !channelIds.contains(key) {
             channelIds.append(key)
         }
@@ -1068,7 +1101,9 @@ class AudioPlayer: ObservableObject {
                 var oldIds = self.queue.map(\.id)
                 for items in self.backgroundQueues.values { oldIds += items.map(\.id) }
                 if let keep { oldIds.append(keep.id) }
-                self.discardedItemIdCeiling = max(self.discardedItemIdCeiling, oldIds.max() ?? 0)
+                let (demoIds, serverIds) = (oldIds.filter(DemoLibrary.isDemoItem), oldIds.filter { !DemoLibrary.isDemoItem($0) })
+                self.discardedItemIdCeiling = max(self.discardedItemIdCeiling, serverIds.max() ?? 0)
+                self.discardedDemoItemIdCeiling = max(self.discardedDemoItemIdCeiling, demoIds.max() ?? 0)
 
                 self.queue = []
                 self.backgroundQueues = [:]
@@ -1347,7 +1382,7 @@ class AudioPlayer: ObservableObject {
     /// First channel (All Music first, then the server's order) that isn't exhausted,
     /// isn't excluded, and has at least one downloaded song. `.some(nil)` is All Music.
     private func channelWithPlayableSongs(excluding: Set<Int?>) -> Channel?? {
-        let candidates: [Channel?] = [nil] + availableChannels
+        let candidates: [Channel?] = allMusicRow + availableChannels
         for candidate in candidates {
             let id = candidate?.id
             if excluding.contains(id) || exhaustedChannelIds.contains(id) { continue }
@@ -1765,8 +1800,10 @@ class AudioPlayer: ObservableObject {
     private func loadPersistedChannels() {
         if let data = try? Data(contentsOf: Self.channelsFileURL),
            let saved = try? JSONDecoder().decode([Channel].self, from: data) {
-            availableChannels = saved
+            availableChannels = saved.filter { $0.id != DemoLibrary.channelId }
         }
+        // Always offered, even on the very first launch, before anything is saved.
+        availableChannels.append(DemoLibrary.channel)
         if let data = UserDefaults.standard.data(forKey: Self.selectedChannelKey),
            let saved = try? JSONDecoder().decode(Channel.self, from: data) {
             selectedChannel = saved
