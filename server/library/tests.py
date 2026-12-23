@@ -104,3 +104,34 @@ class PrivateModeTests(TestCase):
         r = self.client.get("/library/api/channels/", HTTP_AUTHORIZATION="Bearer " + key)
         self.assertEqual(r.status_code, 200)
         self.assertFalse(self.client.get("/library/api/server_info/").json()["public"])
+
+
+class ImporterHelperTests(TestCase):
+    def test_fix_caps(self):
+        from library.importers.common import fix_caps
+
+        self.assertEqual(fix_caps("A BUNCH OF KEYS"), "A Bunch of Keys")
+        self.assertEqual(fix_caps("SYMPHONY NO. IX IN D MINOR"), "Symphony No. IX in D Minor")
+        self.assertEqual(fix_caps("J.R. MCDONALD"), "J.R. McDonald")
+        self.assertEqual(fix_caps("Already Mixed case"), "Already Mixed case")
+
+    def test_classify_genre(self):
+        from library.importers.common import classify_genre
+
+        self.assertEqual(classify_genre("Fox Trot with Vocal Chorus"), "Dance Band")
+        self.assertEqual(classify_genre("Piano Solo."), "Classical")
+        self.assertEqual(classify_genre("Blues; Contralto with piano"), "Blues")
+        self.assertEqual(classify_genre("Comic monologue"), "Spoken Word")
+        self.assertEqual(classify_genre("Jewish Comic Wedding Scene; Orch. & Choir Acc."), "Spoken Word")
+
+    def test_dedupe_key(self):
+        from library.importers.common import dedupe_key
+
+        self.assertEqual(
+            dedupe_key("Victrola", "1137-B", "A Brown Bird Singing", ["John McCormack"], 1925),
+            dedupe_key("Victrola", "1137B", "A BROWN BIRD SINGING", ["John McCormack"], 1925),
+        )
+        self.assertEqual(
+            dedupe_key("", "", "A Bunch of Keys", ["Kentucky Favorites"], 1922),
+            dedupe_key("", "", "A BUNCH OF KEYS", ["KENTUCKY FAVORITES"], 1922),
+        )

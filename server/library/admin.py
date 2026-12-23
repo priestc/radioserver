@@ -20,6 +20,7 @@ from library.models import (
     Channel,
     Decade,
     DecadeStation,
+    ImportedRecording,
     GenreGroup,
     MusicVideoDownload,
     PlaylistItem,
@@ -1563,3 +1564,17 @@ class SplitJobAdmin(admin.ModelAdmin):
     @admin.display(description="Editor")
     def editor_link(self, obj):
         return format_html('<a href="/library/splitter/{}/">Open editor</a>', obj.pk)
+
+
+@admin.register(ImportedRecording)
+class ImportedRecordingAdmin(admin.ModelAdmin):
+    """The 1920s importer's staging table (manage.py import_1920s)."""
+    list_display = ("title", "lead_performer", "year", "label", "catalog_number", "genre", "status", "source")
+    list_filter = ("status", "year", "genre", "source")
+    search_fields = ("title", "label", "catalog_number", "matrix_number", "source_id")
+    raw_id_fields = ("track", "duplicate_of")
+    readonly_fields = ("discovered_at", "updated_at")
+
+    @admin.display(description="Performer")
+    def lead_performer(self, obj):
+        return obj.performers[0] if obj.performers else ""

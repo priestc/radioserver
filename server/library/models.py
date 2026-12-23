@@ -535,3 +535,53 @@ class SplitJob(models.Model):
 
     def __str__(self):
         return self.album_title
+
+
+class ImportedRecording(models.Model):
+    """One recording found by the 1920s importer (library/importers/), from discovery
+    through download. A downloaded recording becomes an ordinary Track; this row keeps
+    where it came from and its discographic details (label, catalog and matrix numbers)."""
+
+    STATUS_DISCOVERED = "discovered"
+    STATUS_IMPORTED = "imported"
+    STATUS_DUPLICATE = "duplicate"
+    STATUS_SKIPPED = "skipped"
+    STATUS_FAILED = "failed"
+    STATUS_CHOICES = [
+        (STATUS_DISCOVERED, "Discovered"),
+        (STATUS_IMPORTED, "Imported"),
+        (STATUS_DUPLICATE, "Duplicate"),
+        (STATUS_SKIPPED, "Skipped"),
+        (STATUS_FAILED, "Failed"),
+    ]
+
+    source = models.CharField(max_length=20)
+    source_id = models.CharField(max_length=300)
+    source_url = models.CharField(max_length=500, blank=True, default="")
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default=STATUS_DISCOVERED, db_index=True)
+
+    title = models.CharField(max_length=500, blank=True, default="")
+    performers = models.JSONField(default=list, blank=True)
+    writers = models.JSONField(default=list, blank=True)
+    label = models.CharField(max_length=200, blank=True, default="")
+    catalog_number = models.CharField(max_length=100, blank=True, default="")
+    matrix_number = models.CharField(max_length=100, blank=True, default="")
+    date = models.CharField(max_length=20, blank=True, default="", help_text="Release date as precise as known: YYYY, YYYY-MM or YYYY-MM-DD")
+    year = models.PositiveSmallIntegerField(null=True, blank=True, db_index=True)
+    genre = models.CharField(max_length=100, blank=True, default="")
+    description = models.TextField(blank=True, default="")
+    dedupe_key = models.CharField(max_length=400, blank=True, default="", db_index=True)
+    extra = models.JSONField(default=dict, blank=True, help_text="Source-specific details (collections, condition, audio file used, …)")
+
+    track = models.OneToOneField(Track, null=True, blank=True, on_delete=models.SET_NULL, related_name="imported_from")
+    duplicate_of = models.ForeignKey("self", null=True, blank=True, on_delete=models.SET_NULL)
+    error = models.TextField(blank=True, default="")
+    discovered_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        unique_together = [("source", "source_id")]
+
+    def __str__(self):
+        who = self.performers[0] if self.performers else "?"
+        return f"{self.title} — {who} ({self.year or '?'}) [{self.source}:{self.source_id}]"
