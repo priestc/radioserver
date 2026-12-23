@@ -2,6 +2,17 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.radioserver.RadioClient.add-server</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>radioserver</string>
+			</array>
+		</dict>
+	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSAppTransportSecurity</key>
@@ -11,6 +22,8 @@
 	</dict>
 	<key>NSCameraUsageDescription</key>
 	<string>Camera access is needed to scan API key QR codes.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Finds a radioserver on your network so you can add your own music collection.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

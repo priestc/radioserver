@@ -992,13 +992,27 @@ class ApiKeyAdmin(admin.ModelAdmin):
     readonly_fields = ["key", "created_at", "qr_code"]
     fields = ["key", "qr_code", "label", "created_at"]
 
+    def change_view(self, request, object_id, form_url="", extra_context=None):
+        # The QR code needs the address this page was opened at.
+        self._request = request
+        return super().change_view(request, object_id, form_url, extra_context)
+
     @admin.display(description="QR Code")
     def qr_code(self, obj):
         if not obj.pk:
             return ""
-        from library.qr import make_qr_svg
-        svg = make_qr_svg(obj.key)
-        return mark_safe(f'<div style="max-width:200px">{svg}</div>')
+        from django.utils.html import escape
+
+        from library.qr import make_qr_svg, server_link
+
+        link = server_link(obj.key, getattr(self, "_request", None))
+        svg = make_qr_svg(link)
+        return mark_safe(
+            f'<div style="max-width:220px">{svg}</div>'
+            '<p>Scan with the iPhone Camera app or with the QR button in the app\'s Settings. '
+            "It adds this server: addresses and key.</p>"
+            f'<p style="font-family:monospace;word-break:break-all;max-width:40em">{escape(link)}</p>'
+        )
 
 
 @admin.register(PlaylistSettings)

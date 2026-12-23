@@ -135,3 +135,16 @@ class ImporterHelperTests(TestCase):
             dedupe_key("", "", "A Bunch of Keys", ["Kentucky Favorites"], 1922),
             dedupe_key("", "", "A BUNCH OF KEYS", ["KENTUCKY FAVORITES"], 1922),
         )
+
+
+class ServerLinkTests(TestCase):
+    def test_link_carries_key_and_address(self):
+        from django.test import RequestFactory
+
+        from library.qr import server_link
+
+        request = RequestFactory().get("/admin/", HTTP_HOST="192.168.1.50:9437")
+        link = server_link("abc123", request)
+        self.assertTrue(link.startswith("radioserver://add?"))
+        self.assertIn("key=abc123", link)
+        self.assertIn("local=http%3A%2F%2F192.168.1.50%3A9437", link)

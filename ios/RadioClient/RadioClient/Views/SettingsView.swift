@@ -6,6 +6,8 @@ struct SettingsView: View {
     @State private var testResult: String?
     @State private var isTesting = false
     @State private var showScanner = false
+    @State private var showFindServer = false
+    @State private var setupHint: String?
     @State private var cacheCleared = false
     @State private var confirmResetQueue = false
     @State private var twentiesServerURL = TwentiesLibrary.serverURL
@@ -13,6 +15,28 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    Button {
+                        showFindServer = true
+                    } label: {
+                        Label("Find a Server on This Network", systemImage: "wifi")
+                    }
+                    Button {
+                        showScanner = true
+                    } label: {
+                        Label("Scan the Server's QR Code", systemImage: "qrcode.viewfinder")
+                    }
+                    if let setupHint {
+                        Text(setupHint)
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                    }
+                } header: {
+                    Text("Your Own Server")
+                } footer: {
+                    Text("Add a radioserver with your own music. Its channels appear next to \(TwentiesLibrary.channel.name). The QR code is on the server's admin page under API keys.")
+                }
+
                 Section("Server") {
                     TextField("Local IP (e.g. 192.168.1.50)", text: $api.localURL)
                         .textContentType(.URL)
@@ -196,9 +220,24 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Settings")
+            .sheet(isPresented: $showFindServer) {
+                FindServerView { server in
+                    api.localURL = server.url
+                    setupHint = api.apiKey.isEmpty
+                        ? "Found \(server.name). Now scan its QR code, or type its API key below."
+                        : "Using \(server.name) at \(server.url)."
+                }
+            }
             .sheet(isPresented: $showScanner) {
                 QRScannerView { code in
-                    api.apiKey = code
+                    guard let link = ServerLink(string: code) else {
+                        setupHint = "That QR code isn't a radioserver code."
+                        return
+                    }
+                    link.apply(to: api)
+                    setupHint = link.local == nil && link.remote == nil
+                        ? "API key added. This older server's code has no address in it, so also enter the server's address below."
+                        : "Server added."
                 }
             }
         }

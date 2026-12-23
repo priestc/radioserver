@@ -5,6 +5,8 @@ struct RadioClientApp: App {
     @StateObject private var apiService = APIService.shared
     @StateObject private var audioPlayer = AudioPlayer.shared
     @Environment(\.scenePhase) private var scenePhase
+    /// A radioserver://add link opened from the Camera app, waiting for the user to confirm.
+    @State private var pendingLink: ServerLink?
 
     var body: some Scene {
         WindowGroup {
@@ -31,6 +33,24 @@ struct RadioClientApp: App {
             }
             .environmentObject(apiService)
             .environmentObject(audioPlayer)
+            .onOpenURL { url in
+                if let link = ServerLink(url: url) {
+                    pendingLink = link
+                } else {
+                    AppLogger.shared.log(.apiFailure, "Ignored a link the app doesn't understand", details: url.absoluteString)
+                }
+            }
+            // Never change servers from a link without asking: anyone can make a QR code.
+            .alert("Add this server?", isPresented: Binding(get: { pendingLink != nil }, set: { if !$0 { pendingLink = nil } }), presenting: pendingLink) { link in
+                Button("Add Server") {
+                    link.apply(to: apiService)
+                    audioPlayer.configurationChanged()
+                    pendingLink = nil
+                }
+                Button("Cancel", role: .cancel) { pendingLink = nil }
+            } message: { link in
+                Text([link.local, link.remote].compactMap { $0 }.joined(separator: "\n") + "\n\nIts channels will appear next to \(TwentiesLibrary.channel.name).")
+            }
             .onAppear {
                 audioPlayer.apiService = apiService
                 audioPlayer.fetchChannels()
