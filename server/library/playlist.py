@@ -37,15 +37,21 @@ def _passes(
     return True
 
 
-def generate_playlist(target_seconds: float, channel=None) -> tuple[int, float]:
+def generate_playlist(target_seconds: float, channel=None, listener=None) -> tuple[int, float]:
     """Generate playlist items to fill *target_seconds* of audio.
 
     Returns (items_created, total_duration_seconds).
     If *channel* is given, only tracks matching its filters are used.
+    *listener* is the anonymous public-mode listener whose queue this is (None for
+    the server owner). On a public server only public-domain years are picked.
     """
+    from library.public import is_public, public_track_filter
+
     settings, _ = PlaylistSettings.objects.get_or_create(pk=1)
 
     qs = Track.objects.filter(exclude_from_playlist=False).exclude(duration__isnull=True)
+    if is_public():
+        qs = public_track_filter(qs)
 
     if channel is not None:
         if channel.year_min is not None:
@@ -60,7 +66,8 @@ def generate_playlist(target_seconds: float, channel=None) -> tuple[int, float]:
             qs = qs.filter(artists=channel.artist)
 
     # Exclude tracks already in the unplayed queue for this channel
-    already_queued = PlaylistItem.objects.filter(
+    mine = PlaylistItem.objects.filter(listener=listener)
+    already_queued = mine.filter(
         played_at__isnull=True, channel=channel
     ).values_list("track_id", flat=True)
     qs = qs.exclude(id__in=already_queued)
@@ -68,7 +75,7 @@ def generate_playlist(target_seconds: float, channel=None) -> tuple[int, float]:
     # Exclude tracks played recently for this channel (within 30 days)
     from django.utils import timezone
     from datetime import timedelta
-    recently_played = PlaylistItem.objects.filter(
+    recently_played = mine.filter(
         channel=channel,
         played_at__gte=timezone.now() - timedelta(days=30),
     ).values_list("track_id", flat=True)
@@ -105,7 +112,7 @@ def generate_playlist(target_seconds: float, channel=None) -> tuple[int, float]:
     tail_size = max(settings.artist_skip, settings.genre_skip, settings.decade_skip)
     if tail_size > 0:
         tail = list(
-            PlaylistItem.objects.filter(channel=channel, station__isnull=True)
+            mine.filter(channel=channel, station__isnull=True)
             .select_related("track__album")
             .prefetch_related("track__artists")
             .order_by("-id")[:tail_size]
@@ -132,7 +139,7 @@ def generate_playlist(target_seconds: float, channel=None) -> tuple[int, float]:
             break
 
         pick = random.choice(candidates)
-        PlaylistItem.objects.create(track=pick, channel=channel)
+        PlaylistItem.objects.create(track=pick, channel=channel, listener=listener)
         items_created += 1
         total_duration += pick.duration
 

@@ -300,8 +300,28 @@ class DecadeStation(models.Model):
         return []
 
 
+def _generate_listener_token():
+    return "l_" + secrets.token_hex(24)
+
+
+class Listener(models.Model):
+    """An anonymous app install on a public-mode server. Each listener has its own
+    queue (PlaylistItem.listener); the server owner's API keys use listener=None."""
+
+    token = models.CharField(max_length=64, unique=True, default=_generate_listener_token)
+    created_at = models.DateTimeField(auto_now_add=True)
+    last_seen_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    def __str__(self):
+        return f"Listener {self.pk} ({self.token[:10]}…)"
+
+
 class PlaylistItem(models.Model):
     track = models.ForeignKey(Track, on_delete=models.CASCADE, related_name="playlist_items")
+    listener = models.ForeignKey(
+        Listener, null=True, blank=True, on_delete=models.CASCADE,
+        related_name="playlist_items",
+    )
     channel = models.ForeignKey(
         Channel, null=True, blank=True, on_delete=models.SET_NULL,
         related_name="playlist_items",
@@ -316,6 +336,7 @@ class PlaylistItem(models.Model):
 
     class Meta:
         ordering = ["id"]
+        indexes = [models.Index(fields=["listener", "channel", "played_at"])]
 
     def __str__(self):
         return f"#{self.id} — {self.track}"

@@ -14,7 +14,8 @@ from django.shortcuts import render
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET, require_POST
 
-from library.models import Album, ApiKey, Artist, GenreGroup, PlaylistItem, Track
+from library.models import Album, ApiKey, Artist, GenreGroup, Listener, PlaylistItem, Track
+from library.public import is_public, pd_cutoff_year, server_info_payload, year_is_public_domain
 
 
 def _file_response(path: Path) -> FileResponse:
@@ -25,16 +26,70 @@ def _file_response(path: Path) -> FileResponse:
 
 
 def require_api_key(view_func):
+    """Accept the owner's API key (request.listener = None) or, on a public-mode
+    server, an anonymous listener token (request.listener = that Listener). Every
+    queue query must be scoped by request.listener."""
     @functools.wraps(view_func)
     def wrapper(request, *args, **kwargs):
         auth = request.headers.get("Authorization", "")
         if not auth.startswith("Bearer "):
             return JsonResponse({"error": "Authentication required"}, status=401)
         key = auth[7:]
+        request.listener = None
         if not ApiKey.objects.filter(key=key).exists():
-            return JsonResponse({"error": "Invalid API key"}, status=401)
+            listener = Listener.objects.filter(token=key).first() if is_public() else None
+            if listener is None:
+                return JsonResponse({"error": "Invalid API key"}, status=401)
+            _touch_listener(listener)
+            request.listener = listener
         return view_func(request, *args, **kwargs)
     return wrapper
+
+
+def _touch_listener(listener):
+    from datetime import timedelta
+
+    from django.utils import timezone
+
+    now = timezone.now()
+    if now - listener.last_seen_at > timedelta(hours=1):
+        Listener.objects.filter(pk=listener.pk).update(last_seen_at=now)
+
+
+def _client_ip(request) -> str:
+    # Behind the public server's reverse proxy the real address is in X-Real-IP
+    # (set by nginx, not by the client); otherwise use the socket address.
+    from django.conf import settings
+
+    if settings.PUBLIC_URL and request.headers.get("X-Real-IP"):
+        return request.headers["X-Real-IP"]
+    return request.META.get("REMOTE_ADDR", "")
+
+
+@require_GET
+def server_info(request):
+    """Unauthenticated. Identifies this as a radioserver; the app checks it when it
+    finds a server on the LAN or from a QR code, and to tell whether it's public."""
+    return JsonResponse(server_info_payload())
+
+
+@csrf_exempt
+@require_POST
+def register_listener(request):
+    """Public mode only: hand a new app install its own listener token."""
+    if not is_public():
+        return JsonResponse({"error": "This server needs an API key"}, status=403)
+
+    from django.core.cache import cache
+
+    rate_key = f"register_listener:{_client_ip(request)}"
+    count = cache.get(rate_key, 0)
+    if count >= 20:
+        return JsonResponse({"error": "Too many registrations from this address; try again later"}, status=429)
+    cache.set(rate_key, count + 1, 3600)
+
+    listener = Listener.objects.create()
+    return JsonResponse({"token": listener.token}, status=201)
 
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".gif", ".webp"}
 COVER_KEYWORDS = ("cover", "front", "folder")
@@ -243,9 +298,12 @@ def client_sync(request):
         except Channel.DoesNotExist:
             pass
 
+    listener = request.listener
+    mine = PlaylistItem.objects.filter(listener=listener)
+
     # Mark played items
     for entry in body.get("played", []):
-        PlaylistItem.objects.filter(pk=entry["id"]).update(
+        mine.filter(pk=entry["id"]).update(
             played_at=entry["played_at"],
             skipped=entry.get("skipped", False),
         )
@@ -253,7 +311,7 @@ def client_sync(request):
     # Record now-playing start time
     now_playing = body.get("now_playing")
     if now_playing:
-        PlaylistItem.objects.filter(pk=now_playing["id"]).update(
+        mine.filter(pk=now_playing["id"]).update(
             started_at=now_playing["started_at"],
         )
 
@@ -262,7 +320,7 @@ def client_sync(request):
     # higher-ID songs have been played (e.g. after an offline session).
     from django.db.models import Max
     max_played_id = (
-        PlaylistItem.objects.filter(played_at__isnull=False, channel=channel)
+        mine.filter(played_at__isnull=False, channel=channel)
         .aggregate(max_id=Max("id"))["max_id"]
     ) or 0
     if now_playing:
@@ -273,7 +331,7 @@ def client_sync(request):
     # the client's requested cache buffer.
     from django.db.models import Sum
     unplayed_duration = (
-        PlaylistItem.objects.filter(played_at__isnull=True, channel=channel, id__gt=max_played_id)
+        mine.filter(played_at__isnull=True, channel=channel, id__gt=max_played_id)
         .aggregate(total=Sum("track__duration"))["total"]
     ) or 0
 
@@ -293,12 +351,15 @@ def client_sync(request):
 
     if unplayed_duration < target_seconds:
         from library.playlist import generate_playlist
-        generate_playlist(target_seconds, channel=channel)
+        generate_playlist(target_seconds, channel=channel, listener=listener)
 
     # Determine items to download
-    unplayed = PlaylistItem.objects.filter(
+    unplayed = mine.filter(
         played_at__isnull=True, channel=channel, id__gt=max_played_id
     ).select_related("track").order_by("id")
+    if is_public():
+        # Belt and braces: generate_playlist already only picks public-domain years.
+        unplayed = unplayed.filter(track__year__isnull=False, track__year__lte=pd_cutoff_year())
 
     unplayed = unplayed.select_related("track__album", "track__album__artist").prefetch_related("track__artists")
 
@@ -345,8 +406,10 @@ def reset_queue(request):
 
     # Record anything the client played but hasn't reported yet, so it lands in
     # history instead of being deleted along with the rest of the unplayed queue.
+    listener = request.listener
+    mine = PlaylistItem.objects.filter(listener=listener)
     for entry in body.get("played", []):
-        PlaylistItem.objects.filter(pk=entry["id"]).update(
+        mine.filter(pk=entry["id"]).update(
             played_at=entry["played_at"],
             skipped=entry.get("skipped", False),
         )
@@ -371,14 +434,14 @@ def reset_queue(request):
     results = []
     with transaction.atomic():
         for channel in channels:
-            unplayed = PlaylistItem.objects.filter(played_at__isnull=True, channel=channel)
+            unplayed = mine.filter(played_at__isnull=True, channel=channel)
             if channel is None:
                 # Decade station items also have no channel — leave those alone.
                 unplayed = unplayed.filter(station__isnull=True)
             if keep_id is not None:
                 unplayed = unplayed.exclude(pk=keep_id)
             deleted, _ = unplayed.delete()
-            created, _ = generate_playlist(3600, channel=channel)
+            created, _ = generate_playlist(3600, channel=channel, listener=listener)
             results.append({
                 "channel_id": channel.id if channel else None,
                 "deleted": deleted,
@@ -604,9 +667,13 @@ def list_channels(request):
 @require_GET
 def download_song(request, playlist_item_id):
     try:
-        item = PlaylistItem.objects.select_related("track").get(pk=playlist_item_id)
+        item = PlaylistItem.objects.select_related("track").get(
+            pk=playlist_item_id, listener=request.listener
+        )
     except PlaylistItem.DoesNotExist:
         raise Http404
+    if is_public() and not year_is_public_domain(item.track.year):
+        return JsonResponse({"error": "Not yet in the public domain"}, status=451)
 
     path = Path(item.track.file_path)
     if not path.is_file():
@@ -619,9 +686,13 @@ def download_song(request, playlist_item_id):
 @require_GET
 def download_song_lowbitrate(request, playlist_item_id):
     try:
-        item = PlaylistItem.objects.select_related("track").get(pk=playlist_item_id)
+        item = PlaylistItem.objects.select_related("track").get(
+            pk=playlist_item_id, listener=request.listener
+        )
     except PlaylistItem.DoesNotExist:
         raise Http404
+    if is_public() and not year_is_public_domain(item.track.year):
+        return JsonResponse({"error": "Not yet in the public domain"}, status=451)
 
     track = item.track
     path = Path(track.file_path)
@@ -759,6 +830,8 @@ def cover_art(request, album_id):
     try:
         album = Album.objects.get(pk=album_id)
     except Album.DoesNotExist:
+        raise Http404
+    if is_public() and not album.tracks.filter(year__isnull=False, year__lte=pd_cutoff_year()).exists():
         raise Http404
 
     try:

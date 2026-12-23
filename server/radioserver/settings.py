@@ -5,9 +5,29 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = "django-insecure-change-me-before-production"
+# Load user config from ~/.radioserver.conf
+import configparser as _configparser
 
-DEBUG = True
+_config = _configparser.ConfigParser()
+_config.read(Path.home() / ".radioserver.conf")
+
+# Public mode: this instance is the anonymous public server for the
+# "Music of the 20's" app. Listeners register for their own token (no API key),
+# each gets a private queue, only public-domain years are served, and every
+# endpoint not needed by the app is turned off. See library/public.py.
+PUBLIC_MODE = _config.getboolean("server", "public", fallback=False)
+SERVER_NAME = _config.get("server", "name", fallback="Music of the 20's" if PUBLIC_MODE else "radioserver")
+# e.g. https://musicofthe20s.com — needed for the admin's CSRF checks behind HTTPS.
+PUBLIC_URL = _config.get("server", "public_url", fallback="").rstrip("/")
+
+SECRET_KEY = _config.get("server", "secret_key", fallback="django-insecure-change-me-before-production")
+if PUBLIC_MODE and SECRET_KEY.startswith("django-insecure"):
+    raise RuntimeError("Public mode needs a real [server] secret_key in ~/.radioserver.conf")
+
+DEBUG = _config.getboolean("server", "debug", fallback=not PUBLIC_MODE)
+if PUBLIC_URL:
+    CSRF_TRUSTED_ORIGINS = [PUBLIC_URL]
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 ALLOWED_HOSTS = ["*"]
 
@@ -30,6 +50,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "library.public.PublicModeMiddleware",
 ]
 
 ROOT_URLCONF = "radioserver.urls"
@@ -74,12 +95,6 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 # ---------------------------------------------------------------------------
 
 MUSIC_EXTENSIONS = {"mp3", "flac", "m4a", "aac", "ogg", "opus", "wav", "wma"}
-
-# Load user config from ~/.radioserver.conf
-import configparser as _configparser
-
-_config = _configparser.ConfigParser()
-_config.read(Path.home() / ".radioserver.conf")
 
 MUSIC_LIBRARY_PATH = _config.get("library", "path", fallback="/path/to/your/music")
 
