@@ -8,6 +8,7 @@ struct SettingsView: View {
     @State private var showScanner = false
     @State private var cacheCleared = false
     @State private var confirmResetQueue = false
+    @State private var twentiesServerURL = TwentiesLibrary.serverURL
 
     var body: some View {
         NavigationStack {
@@ -155,9 +156,23 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    NavigationLink("Demo Channel Credits") { DemoCreditsView() }
+                    NavigationLink("Built-in Song Credits") { StarterSetCreditsView() }
+                    TextField(TwentiesLibrary.defaultServerURL, text: $twentiesServerURL)
+                        .textContentType(.URL)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+                        .onSubmit {
+                            let trimmed = twentiesServerURL.trimmingCharacters(in: .whitespacesAndNewlines)
+                            let new = trimmed.isEmpty ? TwentiesLibrary.defaultServerURL : trimmed
+                            guard new != TwentiesLibrary.serverURL else { return }
+                            TwentiesLibrary.serverURL = new
+                            twentiesServerURL = new
+                            audioPlayer.configurationChanged()
+                        }
+                } header: {
+                    Text(TwentiesLibrary.channel.name)
                 } footer: {
-                    Text("The \(DemoLibrary.channel.name) channel is built into the app, so there's always music to play, even with no server.")
+                    Text("\(TwentiesLibrary.channel.name) is always in your channel list. It plays public-domain recordings from the server above, plus songs built into the app so there's music even with no internet. Leave the address blank for the standard server. After changing it, use Reset Queue.")
                 }
             }
             .onAppear {

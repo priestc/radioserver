@@ -98,13 +98,13 @@ class AudioPlayer: ObservableObject {
     /// reset. A sync or prefill that was already in flight when the reset happened can
     /// still return them, so they're filtered out rather than re-queued. Item ids only
     /// ever grow, so everything generated after the reset is above this.
-    private var discardedItemIdCeiling = 0
-    /// The same, for the built-in demo channel, whose ids are in a range of their own
-    /// (far above any server's) — one shared ceiling would discard every server song.
-    private var discardedDemoItemIdCeiling = 0
+    /// Kept separately for each id source (the user's server, the starter set, the
+    /// public server), whose ids live in ranges of their own — one shared ceiling would
+    /// discard every song from the lower ranges.
+    private var discardedItemIdCeilings: [TwentiesLibrary.ItemSource: Int] = [:]
 
     private func isDiscarded(_ id: Int) -> Bool {
-        DemoLibrary.isDemoItem(id) ? id <= discardedDemoItemIdCeiling : id <= discardedItemIdCeiling
+        id <= discardedItemIdCeilings[TwentiesLibrary.source(ofItem: id), default: 0]
     }
 
     // Network monitoring
@@ -207,8 +207,10 @@ class AudioPlayer: ObservableObject {
     /// Whether downloads may run now; logs once each time they become paused.
     @MainActor
     private func checkDownloadsAllowed(_ api: APIService, channelId: Int?) -> Bool {
-        // Demo songs are copied from the app bundle, so they're always allowed.
-        if channelId == DemoLibrary.channelId { return true }
+        // "Download away from home" is about the user's own server. The Music of the
+        // 20's channel copies from the app bundle or downloads from the public server,
+        // which is meant to be reached from anywhere.
+        if channelId == TwentiesLibrary.channelId { return true }
         if api.canDownloadSongs {
             loggedDownloadsPaused = false
             return true
@@ -337,14 +339,14 @@ class AudioPlayer: ObservableObject {
     func fetchChannels() {
         guard let api = apiService else { return }
         guard api.isConfigured else {
-            // No server: the built-in demo channel is the only one, and it's where
-            // playback starts so the app makes music straight away.
+            // No server of the user's own: the built-in Music of the 20's channel is the
+            // only one, and it's where playback starts so the app makes music straight away.
             channelsError = nil
-            if !availableChannels.contains(DemoLibrary.channel) {
+            if !availableChannels.contains(TwentiesLibrary.channel) {
                 applyFetchedChannels(availableChannels)
             }
             if selectedChannel == nil {
-                selectChannel(DemoLibrary.channel, userInitiated: false)
+                selectChannel(TwentiesLibrary.channel, userInitiated: false)
             }
             return
         }
@@ -371,11 +373,11 @@ class AudioPlayer: ObservableObject {
     /// fresh record (a renamed channel would otherwise stop comparing equal and lose
     /// its checkmark in the list).
     private func applyFetchedChannels(_ channels: [Channel]) {
-        // The built-in demo channel is always listed, after the server's channels.
-        availableChannels = channels.filter { $0.id != DemoLibrary.channelId } + [DemoLibrary.channel]
+        // The built-in Music of the 20's channel is always listed, first.
+        availableChannels = [TwentiesLibrary.channel] + channels.filter { $0.id != TwentiesLibrary.channelId }
         persistChannels()
         if let current = selectedChannel,
-           let fresh = channels.first(where: { $0.id == current.id }),
+           let fresh = availableChannels.first(where: { $0.id == current.id }),
            fresh != current {
             selectedChannel = fresh
             persistSelectedChannel()
@@ -388,7 +390,13 @@ class AudioPlayer: ObservableObject {
         configChangeTask?.cancel()
         configChangeTask = Task { @MainActor in
             try? await Task.sleep(nanoseconds: 1_500_000_000)
-            guard !Task.isCancelled, let api = apiService, api.isConfigured else { return }
+            guard !Task.isCancelled, let api = apiService else { return }
+            guard api.isConfigured else {
+                // Only the built-in channel's server address can have changed.
+                fetchChannels()
+                if selectedChannel?.id == TwentiesLibrary.channelId { triggerSync(reason: "server address changed") }
+                return
+            }
             loggedNotConfigured = false
             fetchChannels()
             triggerSync(reason: "server settings changed")
@@ -414,7 +422,7 @@ class AudioPlayer: ObservableObject {
     @MainActor
     private func syncableChannelIds() -> [Int?] {
         let ids: [Int?] = allMusicRow.map { $0?.id } + availableChannels.map { Optional($0.id) }
-        return (apiService?.isConfigured ?? false) ? ids : ids.filter { $0 == DemoLibrary.channelId }
+        return (apiService?.isConfigured ?? false) ? ids : ids.filter { $0 == TwentiesLibrary.channelId }
     }
 
     func selectNextChannel() {
@@ -595,8 +603,8 @@ class AudioPlayer: ObservableObject {
     // avoids this trap.
     private func performSync(reason: String, silent: Bool = false) async -> SyncOutcome {
         let (api, configured) = await MainActor.run {
-            // The built-in demo channel needs no server.
-            (self.apiService, (self.apiService?.isConfigured ?? false) || self.selectedChannel?.id == DemoLibrary.channelId)
+            // The built-in Music of the 20's channel needs no server set up.
+            (self.apiService, (self.apiService?.isConfigured ?? false) || self.selectedChannel?.id == TwentiesLibrary.channelId)
         }
         guard let api, configured else {
             // Logged once, not on every retry: without a server there is nothing to
@@ -618,12 +626,12 @@ class AudioPlayer: ObservableObject {
         do {
             // Every read of player state happens on the main actor — this function
             // runs on a background executor.
-            // On the demo channel only demo plays are reported (to the demo library);
-            // the server's wait for a server-channel sync. Only what's sent is removed
-            // from pendingPlayed below.
+            // On the Music of the 20's channel only its own plays are reported; the user's
+            // server's wait for a sync of one of its channels. Only what's sent is
+            // removed from pendingPlayed below.
             let played = await MainActor.run { () -> [PlayedSong] in
-                guard self.selectedChannel?.id == DemoLibrary.channelId else { return self.pendingPlayed }
-                return self.pendingPlayed.filter { DemoLibrary.isDemoItem($0.song.id) }
+                let twenties = self.selectedChannel?.id == TwentiesLibrary.channelId
+                return self.pendingPlayed.filter { TwentiesLibrary.isTwentiesItem($0.song.id) == twenties }
             }
 
             // Build now_playing info for the current song
@@ -634,8 +642,7 @@ class AudioPlayer: ObservableObject {
             }
 
             let channelId = await MainActor.run { self.selectedChannel?.id }
-            // Demo songs are copied from the app itself — no data used, so no cellular limits.
-            let onCellular = await MainActor.run { self.isCellular && channelId != DemoLibrary.channelId }
+            let onCellular = await MainActor.run { self.isCellular }
             let limit = ChannelCacheSettings.shared.limit(for: channelId)
             let syncBuffer = limit.requestBufferMB
             let targetDuration: Double? = limit.mode == .duration ? limit.durationSeconds : nil
@@ -882,7 +889,7 @@ class AudioPlayer: ObservableObject {
         let existing = await MainActor.run { backgroundQueues[channelId] ?? [] }
         let existingIds = Set(existing.map { $0.id })
 
-        let onCellular = await MainActor.run { isCellular && channelId != DemoLibrary.channelId }
+        let onCellular = await MainActor.run { isCellular }
         let limit = ChannelCacheSettings.shared.limit(for: channelId)
         let effectiveBuffer = limit.requestBufferMB
         let targetDuration: Double? = limit.mode == .duration ? limit.durationSeconds : nil
@@ -1101,9 +1108,10 @@ class AudioPlayer: ObservableObject {
                 var oldIds = self.queue.map(\.id)
                 for items in self.backgroundQueues.values { oldIds += items.map(\.id) }
                 if let keep { oldIds.append(keep.id) }
-                let (demoIds, serverIds) = (oldIds.filter(DemoLibrary.isDemoItem), oldIds.filter { !DemoLibrary.isDemoItem($0) })
-                self.discardedItemIdCeiling = max(self.discardedItemIdCeiling, serverIds.max() ?? 0)
-                self.discardedDemoItemIdCeiling = max(self.discardedDemoItemIdCeiling, demoIds.max() ?? 0)
+                for id in oldIds {
+                    let source = TwentiesLibrary.source(ofItem: id)
+                    self.discardedItemIdCeilings[source] = max(self.discardedItemIdCeilings[source, default: 0], id)
+                }
 
                 self.queue = []
                 self.backgroundQueues = [:]
@@ -1800,13 +1808,14 @@ class AudioPlayer: ObservableObject {
     private func loadPersistedChannels() {
         if let data = try? Data(contentsOf: Self.channelsFileURL),
            let saved = try? JSONDecoder().decode([Channel].self, from: data) {
-            availableChannels = saved.filter { $0.id != DemoLibrary.channelId }
+            availableChannels = saved.filter { $0.id != TwentiesLibrary.channelId }
         }
-        // Always offered, even on the very first launch, before anything is saved.
-        availableChannels.append(DemoLibrary.channel)
+        // Always offered, first, even on the very first launch before anything is saved.
+        availableChannels.insert(TwentiesLibrary.channel, at: 0)
         if let data = UserDefaults.standard.data(forKey: Self.selectedChannelKey),
            let saved = try? JSONDecoder().decode(Channel.self, from: data) {
-            selectedChannel = saved
+            // The built-in channel's saved copy may carry an old name or year range.
+            selectedChannel = saved.id == TwentiesLibrary.channelId ? TwentiesLibrary.channel : saved
         }
     }
 

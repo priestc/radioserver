@@ -28,6 +28,7 @@
 		3DAD8D4BBC8FB1AB1F0EBC72 /* demo18.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 4B555621BE1A12B4C86755B1 /* demo18.jpg */; };
 		47273B3E8280F5B0FBC12ADA /* demo28.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 11D2BDA54F1B684F6B28D74F /* demo28.jpg */; };
 		4786EF3061B4C18E4841AA37 /* demo12.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 67A17A15CF93DC91632CB862 /* demo12.jpg */; };
+		4A88E19FE01B17F71F43F7BB /* TwentiesLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFA632C1C7E5EEEC92AFB155 /* TwentiesLibrary.swift */; };
 		4DA57E92DAE4AFAB284F031D /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 426C78E748A8B3A599B622A6 /* SettingsView.swift */; };
 		4E3B83EE039462EBE1B429A3 /* demo05.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 66FBB455A2D6BF473E87875B /* demo05.jpg */; };
 		50869BDB6F3BE092A5E90280 /* demo10.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7B98739C8AC4E5A3EFEA41E4 /* demo10.m4a */; };
@@ -61,9 +62,9 @@
 		A648D169C005CE99359767A5 /* demo21.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 2D1B85B878FFA115E492C36D /* demo21.jpg */; };
 		ABC8435C34BFCB9A02762219 /* demo09.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 1627848B5DD11EA89127F9B7 /* demo09.m4a */; };
 		B2107A142C6A6C43B38A44BA /* demo08.jpg in Resources */ = {isa = PBXBuildFile; fileRef = C7133A522D4D8A9D50032980 /* demo08.jpg */; };
-		B23BA97440AB813A76832B8F /* DemoCreditsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC109F363108E2A59A4C1B10 /* DemoCreditsView.swift */; };
 		B85EA4AEDC1CFCAE8CC43302 /* demo17.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 71FD30C84E51A6F3229FD32D /* demo17.jpg */; };
 		BA4668542A36BA4DAC03B643 /* demo17.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 12AC9DE2B07942E8EF7B418A /* demo17.m4a */; };
+		BE0D26ABBA093999422AA9FA /* StarterSetCreditsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91D2F910A776EC0ACA5BF6A7 /* StarterSetCreditsView.swift */; };
 		BEDAEFA79BAFA86B11E1DDE5 /* demo27.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 8F0678D8838380C94B69E46E /* demo27.m4a */; };
 		C040280C0C6CEFC98AAA84C3 /* demo_tracks.json in Resources */ = {isa = PBXBuildFile; fileRef = E22C79819C2E016946F80A21 /* demo_tracks.json */; };
 		C0D7B0779E48BD4E0EE95AA3 /* demo07.jpg in Resources */ = {isa = PBXBuildFile; fileRef = FCC1417FE9BD659BFDE25510 /* demo07.jpg */; };
@@ -74,7 +75,6 @@
 		DC5705B88A0FD49F572A7FC9 /* CarPlaySceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A110F8149BA55740342D0E2 /* CarPlaySceneDelegate.swift */; };
 		E4EA11B3741ED57DBA385AE8 /* demo16.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B2B77F3D25887025EE9BA433 /* demo16.m4a */; };
 		E50D10461B56F62388AB194F /* demo14.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 3A732F0B543BE03F362CE1E3 /* demo14.jpg */; };
-		E64EB94EE1E16FC72FF546E2 /* DemoLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0BA77616FDC403A432488F2 /* DemoLibrary.swift */; };
 		E8E3A13965AA1F029C278EA6 /* demo28.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 5CE9C991F79FFB7A27C5559A /* demo28.m4a */; };
 		EB688FB54A02EC62C844CA16 /* NowPlayingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4D261975A38A191E21C4742 /* NowPlayingView.swift */; };
 		EDC18BDD6A0DF31E690CEB2A /* demo24.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 695DBDDFC97CAA3DA5236E56 /* demo24.jpg */; };
@@ -137,19 +137,18 @@
 		8F0678D8838380C94B69E46E /* demo27.m4a */ = {isa = PBXFileReference; path = demo27.m4a; sourceTree = "<group>"; };
 		907D4972B77B5F4185DDB621 /* demo14.m4a */ = {isa = PBXFileReference; path = demo14.m4a; sourceTree = "<group>"; };
 		90F1EEB734572E252ABDA3F5 /* SongItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongItem.swift; sourceTree = "<group>"; };
+		91D2F910A776EC0ACA5BF6A7 /* StarterSetCreditsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarterSetCreditsView.swift; sourceTree = "<group>"; };
 		94825D0BFAB0127C8A34DE45 /* demo26.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo26.jpg; sourceTree = "<group>"; };
 		9736CAD39D4673BD594307FC /* demo23.m4a */ = {isa = PBXFileReference; path = demo23.m4a; sourceTree = "<group>"; };
 		99027DBF842AAB13856EDD9D /* demo06.m4a */ = {isa = PBXFileReference; path = demo06.m4a; sourceTree = "<group>"; };
 		9B223DA00BAA58038439EB6D /* demo02.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo02.jpg; sourceTree = "<group>"; };
 		9E772FED3AB8FDF4370BF053 /* demo10.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo10.jpg; sourceTree = "<group>"; };
-		A0BA77616FDC403A432488F2 /* DemoLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoLibrary.swift; sourceTree = "<group>"; };
 		A22D5475B3E30E70285B3BA1 /* demo07.m4a */ = {isa = PBXFileReference; path = demo07.m4a; sourceTree = "<group>"; };
 		AA49438693716D89CF1730B5 /* AudioPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayer.swift; sourceTree = "<group>"; };
 		AE4B1D00780335D0423323FA /* demo05.m4a */ = {isa = PBXFileReference; path = demo05.m4a; sourceTree = "<group>"; };
 		B2B77F3D25887025EE9BA433 /* demo16.m4a */ = {isa = PBXFileReference; path = demo16.m4a; sourceTree = "<group>"; };
 		B4D261975A38A191E21C4742 /* NowPlayingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingView.swift; sourceTree = "<group>"; };
 		B9752CB7E6257B94118D8225 /* demo01.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo01.jpg; sourceTree = "<group>"; };
-		BC109F363108E2A59A4C1B10 /* DemoCreditsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoCreditsView.swift; sourceTree = "<group>"; };
 		BDD4EEF560BF41AD69921F66 /* ChannelCacheLimitWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelCacheLimitWidget.swift; sourceTree = "<group>"; };
 		BFC57A278D840FA8BE513FF4 /* demo25.m4a */ = {isa = PBXFileReference; path = demo25.m4a; sourceTree = "<group>"; };
 		C1BE8A7F6D8440D8A26753AE /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -159,6 +158,7 @@
 		CA737130FDD21637B629CCE0 /* demo20.m4a */ = {isa = PBXFileReference; path = demo20.m4a; sourceTree = "<group>"; };
 		CACC16368897FF05FAA5F105 /* demo16.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo16.jpg; sourceTree = "<group>"; };
 		D6E5600B1C334D13C861760C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		DFA632C1C7E5EEEC92AFB155 /* TwentiesLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TwentiesLibrary.swift; sourceTree = "<group>"; };
 		E0CB395ABF1F83A1CF55A925 /* demo03.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo03.jpg; sourceTree = "<group>"; };
 		E1CE69A3DB6832493E0A8E92 /* demo22.m4a */ = {isa = PBXFileReference; path = demo22.m4a; sourceTree = "<group>"; };
 		E22C79819C2E016946F80A21 /* demo_tracks.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = demo_tracks.json; sourceTree = "<group>"; };
@@ -174,11 +174,11 @@
 			children = (
 				BDD4EEF560BF41AD69921F66 /* ChannelCacheLimitWidget.swift */,
 				46B0A93580DCFA441554FD3E /* ChannelsView.swift */,
-				BC109F363108E2A59A4C1B10 /* DemoCreditsView.swift */,
 				27E9968882875943AAE4F854 /* HistoryView.swift */,
 				B4D261975A38A191E21C4742 /* NowPlayingView.swift */,
 				6583E122D8359A1E53E08748 /* QRScannerView.swift */,
 				426C78E748A8B3A599B622A6 /* SettingsView.swift */,
+				91D2F910A776EC0ACA5BF6A7 /* StarterSetCreditsView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -304,8 +304,8 @@
 				32F7441D4092A76D8686281C /* CacheFormat.swift */,
 				469098CCFCEE845A96A0E131 /* CacheManager.swift */,
 				22C0242627AAF1636B932C1C /* ChannelCacheSettings.swift */,
-				A0BA77616FDC403A432488F2 /* DemoLibrary.swift */,
 				8B6D1B437E41D6E4C3071BEA /* ErrorExtensions.swift */,
+				DFA632C1C7E5EEEC92AFB155 /* TwentiesLibrary.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -448,8 +448,6 @@
 				560A8E07F929E99F8220A1D1 /* ChannelCacheLimitWidget.swift in Sources */,
 				7B381D3390AFABF6702CC0F8 /* ChannelCacheSettings.swift in Sources */,
 				FC1397C43F8C8A04E8A4E18B /* ChannelsView.swift in Sources */,
-				B23BA97440AB813A76832B8F /* DemoCreditsView.swift in Sources */,
-				E64EB94EE1E16FC72FF546E2 /* DemoLibrary.swift in Sources */,
 				597D336D7095A35F6D5AC34A /* ErrorExtensions.swift in Sources */,
 				C89F1E994DF33F8456C6AAD0 /* HistoryView.swift in Sources */,
 				EB688FB54A02EC62C844CA16 /* NowPlayingView.swift in Sources */,
@@ -457,6 +455,8 @@
 				91F51E72877215E03C8692B8 /* RadioClientApp.swift in Sources */,
 				4DA57E92DAE4AFAB284F031D /* SettingsView.swift in Sources */,
 				F61E91C30EB0DF7C95BC7B8C /* SongItem.swift in Sources */,
+				BE0D26ABBA093999422AA9FA /* StarterSetCreditsView.swift in Sources */,
+				4A88E19FE01B17F71F43F7BB /* TwentiesLibrary.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -538,7 +538,7 @@
 				DEVELOPMENT_TEAM = 6V798W6LMZ;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = RadioClient/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = RadioClient;
+				INFOPLIST_KEY_CFBundleDisplayName = "Music of the 20's";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -626,7 +626,7 @@
 				DEVELOPMENT_TEAM = 6V798W6LMZ;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = RadioClient/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = RadioClient;
+				INFOPLIST_KEY_CFBundleDisplayName = "Music of the 20's";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

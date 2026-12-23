@@ -1,14 +1,14 @@
 import SwiftUI
 
-/// Lists every recording in the demo, with where it came from.
-struct DemoCreditsView: View {
-    @State private var tracks: [DemoLibrary.Track] = []
+/// Lists every recording in the built-in starter set, with where it came from.
+struct StarterSetCreditsView: View {
+    @State private var tracks: [TwentiesLibrary.Track] = []
     @State private var error: String?
 
     var body: some View {
         List {
             Section {
-                Text("The \(DemoLibrary.channel.name) channel plays recordings made between 1920 and 1925. They are in the public domain in the United States and were taken from Wikimedia Commons.")
+                Text("These recordings are built into the app, so \(TwentiesLibrary.channel.name) can play from the first launch, even with no internet. All were made between 1920 and 1925, are in the public domain in the United States, and come from Wikimedia Commons.")
                     .font(.callout)
                     .foregroundColor(.secondary)
             }
@@ -32,10 +32,10 @@ struct DemoCreditsView: View {
                 }
             }
         }
-        .navigationTitle("Demo Channel")
+        .navigationTitle("Built-in Songs")
         .onAppear {
             do {
-                tracks = try DemoLibrary.bundledTracks()
+                tracks = try TwentiesLibrary.bundledTracks()
                 error = nil
             } catch {
                 self.error = error.localizedDescription
